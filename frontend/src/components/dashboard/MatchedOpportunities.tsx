@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useStudentProfile } from '../../context/StudentProfileContext';
 import type { Opportunity, OpportunitySearchResponse } from '../../types/opportunity';
 import { searchOpportunitiesFromAgent } from '../../services/opportunityApiService';
@@ -30,8 +30,14 @@ export const MatchedOpportunities: React.FC<MatchedOpportunitiesProps> = ({ onNa
     'Full Stack Developer'
   );
 
-  const studentSkillNames = profile.technicalSkills.map(s => s.name);
-  const preferredLocations = profile.careerPreferences?.preferredLocations || [];
+  const studentSkillNames = useMemo(
+    () => profile.technicalSkills.map(s => s.name),
+    [profile.technicalSkills]
+  );
+  const preferredLocations = useMemo(
+    () => profile.careerPreferences?.preferredLocations || [],
+    [profile.careerPreferences?.preferredLocations]
+  );
 
   // Search state
   const [searchResponse, setSearchResponse] = useState<OpportunitySearchResponse | null>(null);
@@ -41,41 +47,40 @@ export const MatchedOpportunities: React.FC<MatchedOpportunitiesProps> = ({ onNa
   const [appliedMap, setAppliedMap] = useState<Record<string, { appliedDate: string }>>(() => {
     return profile.appliedOpportunities || {};
   });
+  const [prevProfileApplied, setPrevProfileApplied] = useState(profile.appliedOpportunities);
 
-  // Keep appliedMap synchronized with profile.appliedOpportunities
-  useEffect(() => {
+  if (profile.appliedOpportunities !== prevProfileApplied) {
+    setPrevProfileApplied(profile.appliedOpportunities);
     if (profile.appliedOpportunities) {
       setAppliedMap(prev => ({ ...prev, ...profile.appliedOpportunities }));
     }
-  }, [profile.appliedOpportunities]);
+  }
 
   const [isBatchApplying, setIsBatchApplying] = useState<boolean>(false);
   const [applySuccessToast, setApplySuccessToast] = useState<string | null>(null);
 
-  // Fetch opportunities from AI Search Agent API
-  const runAgentSearch = useCallback(async () => {
-    setIsSearching(true);
-
-    try {
-      const res = await searchOpportunitiesFromAgent({
-        targetRole: effectiveTargetRole,
-        skills: studentSkillNames,
-        locations: preferredLocations,
-        opportunityType: 'all',
-        workMode: 'all'
-      });
-      setSearchResponse(res);
-    } catch (err: any) {
-      console.warn('[MatchedOpportunities] Agent search error (using fallback listings):', err);
-    } finally {
-      setIsSearching(false);
-    }
-  }, [effectiveTargetRole, studentSkillNames, preferredLocations]);
-
   // Trigger search on mount and when skills/role change
   useEffect(() => {
-    runAgentSearch();
-  }, [effectiveTargetRole, profile.technicalSkills.length, runAgentSearch]);
+    let active = true;
+    const executeSearch = async () => {
+      try {
+        const res = await searchOpportunitiesFromAgent({
+          targetRole: effectiveTargetRole,
+          skills: studentSkillNames,
+          locations: preferredLocations,
+          opportunityType: 'all',
+          workMode: 'all'
+        });
+        if (active) setSearchResponse(res);
+      } catch (err: any) {
+        console.warn('[MatchedOpportunities] Agent search error (using fallback listings):', err);
+      } finally {
+        if (active) setIsSearching(false);
+      }
+    };
+    void executeSearch();
+    return () => { active = false; };
+  }, [effectiveTargetRole, studentSkillNames, preferredLocations]);
 
   // Determine active view mode (Internships sub-tab vs Jobs sub-tab vs Dashboard)
   const isInternshipTab = filterTab.startsWith('internships') || filterTab === 'dashboard';

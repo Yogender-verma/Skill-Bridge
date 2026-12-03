@@ -198,7 +198,7 @@ export const CareerPreferencesSection: React.FC = () => {
               <select
                 value={formData.targetRole}
                 onChange={(e) => setFormData({ ...formData, targetRole: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
+                className="w-full bg-black border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
               >
                 <option value="Frontend Developer">Frontend Developer</option>
                 <option value="React Developer">React Developer</option>
@@ -216,7 +216,7 @@ export const CareerPreferencesSection: React.FC = () => {
                 value={rolesInput}
                 onChange={(e) => setRolesInput(e.target.value)}
                 placeholder="e.g. Frontend Developer, React Developer, UI Engineer"
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
+                className="w-full bg-black border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
               />
             </div>
 
@@ -227,7 +227,7 @@ export const CareerPreferencesSection: React.FC = () => {
                 value={domainsInput}
                 onChange={(e) => setDomainsInput(e.target.value)}
                 placeholder="e.g. Web Development, SaaS, EdTech, FinTech"
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
+                className="w-full bg-black border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
               />
             </div>
 
@@ -238,7 +238,7 @@ export const CareerPreferencesSection: React.FC = () => {
                 value={locationsInput}
                 onChange={(e) => setLocationsInput(e.target.value)}
                 placeholder="e.g. Hyderabad, Bengaluru, Remote"
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
+                className="w-full bg-black border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
               />
             </div>
 
@@ -253,7 +253,7 @@ export const CareerPreferencesSection: React.FC = () => {
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                       formData.opportunityType.includes(type)
                         ? 'bg-cyan-500/20 border-cyan-500 text-cyan-300'
-                        : 'bg-slate-950 border-slate-800 text-slate-400'
+                        : 'bg-black border-slate-800 text-slate-400'
                     }`}
                   >
                     {type}
@@ -273,7 +273,7 @@ export const CareerPreferencesSection: React.FC = () => {
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                       formData.workMode.includes(mode)
                         ? 'bg-cyan-500/20 border-cyan-500 text-cyan-300'
-                        : 'bg-slate-950 border-slate-800 text-slate-400'
+                        : 'bg-black border-slate-800 text-slate-400'
                     }`}
                   >
                     {mode}
@@ -289,7 +289,7 @@ export const CareerPreferencesSection: React.FC = () => {
                 value={formData.minExpectedStipend || ''}
                 onChange={(e) => setFormData({ ...formData, minExpectedStipend: e.target.value })}
                 placeholder="e.g. ₹25,000 / month"
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
+                className="w-full bg-black border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
               />
             </div>
 
@@ -300,7 +300,7 @@ export const CareerPreferencesSection: React.FC = () => {
                 value={formData.minExpectedSalary || ''}
                 onChange={(e) => setFormData({ ...formData, minExpectedSalary: e.target.value })}
                 placeholder="e.g. ₹8.5 LPA"
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
+                className="w-full bg-black border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
               />
             </div>
           </div>

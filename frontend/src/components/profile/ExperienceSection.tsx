@@ -148,7 +148,7 @@ export const ExperienceSection: React.FC = () => {
 
       {/* Experience List */}
       {profile.experience.length === 0 ? (
-        <div className="text-center py-10 bg-slate-950/40 rounded-2xl border border-dashed border-slate-800 space-y-3">
+        <div className="text-center py-10 bg-black/40 rounded-2xl border border-dashed border-slate-800 space-y-3">
           <div className="w-12 h-12 rounded-full bg-purple-500/10 text-purple-400 flex items-center justify-center mx-auto">
             <Briefcase className="w-6 h-6" />
           </div>
@@ -170,7 +170,7 @@ export const ExperienceSection: React.FC = () => {
           {profile.experience.map((exp) => (
             <div
               key={exp.id}
-              className="bg-slate-950/80 border border-slate-800 hover:border-slate-700 rounded-xl p-5 space-y-4 transition-all group"
+              className="bg-black/80 border border-slate-800 hover:border-slate-700 rounded-xl p-5 space-y-4 transition-all group"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-1">
@@ -265,7 +265,7 @@ export const ExperienceSection: React.FC = () => {
                     value={formData.organization}
                     onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
                     placeholder="e.g. TechVision Solutions"
-                    className={`w-full bg-slate-950 border ${
+                    className={`w-full bg-black border ${
                       errors.organization ? 'border-rose-500' : 'border-slate-800'
                     } rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-purple-500`}
                   />
@@ -279,7 +279,7 @@ export const ExperienceSection: React.FC = () => {
                     value={formData.role}
                     onChange={(e) => setFormData({ ...formData, role: e.target.value })}
                     placeholder="e.g. Frontend Development Intern"
-                    className={`w-full bg-slate-950 border ${
+                    className={`w-full bg-black border ${
                       errors.role ? 'border-rose-500' : 'border-slate-800'
                     } rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-purple-500`}
                   />
@@ -291,7 +291,7 @@ export const ExperienceSection: React.FC = () => {
                   <select
                     value={formData.employmentType}
                     onChange={(e) => setFormData({ ...formData, employmentType: e.target.value as any })}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-purple-500"
+                    className="w-full bg-black border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-purple-500"
                   >
                     <option value="Internship">Internship</option>
                     <option value="Full-time">Full-time</option>
@@ -307,7 +307,7 @@ export const ExperienceSection: React.FC = () => {
                     value={formData.location}
                     onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                     placeholder="e.g. Hyderabad (Hybrid)"
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-purple-500"
+                    className="w-full bg-black border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-purple-500"
                   />
                 </div>
 
@@ -317,7 +317,7 @@ export const ExperienceSection: React.FC = () => {
                     type="date"
                     value={formData.startDate}
                     onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
-                    className={`w-full bg-slate-950 border ${
+                    className={`w-full bg-black border ${
                       errors.startDate ? 'border-rose-500' : 'border-slate-800'
                     } rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-purple-500`}
                   />
@@ -331,7 +331,7 @@ export const ExperienceSection: React.FC = () => {
                     value={formData.endDate}
                     disabled={formData.currentlyWorking}
                     onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
-                    className={`w-full bg-slate-950 border ${
+                    className={`w-full bg-black border ${
                       errors.endDate ? 'border-rose-500' : 'border-slate-800'
                     } rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-purple-500 disabled:opacity-40 disabled:cursor-not-allowed`}
                   />
@@ -360,7 +360,7 @@ export const ExperienceSection: React.FC = () => {
                     value={formData.responsibilities}
                     onChange={(e) => setFormData({ ...formData, responsibilities: e.target.value })}
                     placeholder="Key tasks, features built, team size, tools used..."
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-purple-500"
+                    className="w-full bg-black border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-purple-500"
                   />
                 </div>
 
@@ -371,14 +371,14 @@ export const ExperienceSection: React.FC = () => {
                     value={skillsInput}
                     onChange={(e) => setSkillsInput(e.target.value)}
                     placeholder="e.g. React, REST APIs, Git, Agile"
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-purple-500"
+                    className="w-full bg-black border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-purple-500"
                   />
                 </div>
 
                 <div className="md:col-span-2">
                   <label className="block text-xs font-semibold text-slate-300 mb-1">Attach Internship Certificate (Optional)</label>
                   <div className="flex items-center gap-3">
-                    <label className="cursor-pointer px-4 py-2 bg-slate-950 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white rounded-xl text-xs font-medium flex items-center gap-2 transition-colors">
+                    <label className="cursor-pointer px-4 py-2 bg-black border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white rounded-xl text-xs font-medium flex items-center gap-2 transition-colors">
                       <Upload className="w-4 h-4 text-purple-400" /> Choose File
                       <input type="file" accept=".pdf,image/*" onChange={handleFileAttach} className="hidden" />
                     </label>

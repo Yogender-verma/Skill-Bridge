@@ -117,7 +117,7 @@ export const TrackingAndAnalytics: React.FC<TrackingAndAnalyticsProps> = ({ onNa
               {skillImprovements.map((skill) => (
                 <div 
                   key={skill.id}
-                  className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 hover:border-emerald-500/40 transition-all space-y-2.5 group"
+                  className="p-4 rounded-2xl bg-black/80 border border-slate-800 hover:border-emerald-500/40 transition-all space-y-2.5 group"
                 >
                   <div className="flex items-center justify-between">
                     <div>
@@ -227,7 +227,7 @@ export const TrackingAndAnalytics: React.FC<TrackingAndAnalyticsProps> = ({ onNa
               </div>
 
               {/* Interactive SVG Progress Chart */}
-              <div className="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-4">
+              <div className="bg-black p-4 rounded-2xl border border-slate-800 space-y-4">
                 <div className="h-44 w-full relative flex items-end justify-between gap-3 pt-6 pb-2 px-2 border-b border-slate-800">
                   
                   {/* Goal 100% Target Line */}

@@ -181,7 +181,7 @@ export const AcademicInfoSection: React.FC = () => {
               value={formData.college}
               onChange={(e) => setFormData({ ...formData, college: e.target.value })}
               placeholder="e.g. ABC Institute of Technology"
-              className={`w-full bg-slate-950 border ${
+              className={`w-full bg-black border ${
                 errors.college ? 'border-rose-500' : 'border-slate-800'
               } rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500`}
             />
@@ -195,7 +195,7 @@ export const AcademicInfoSection: React.FC = () => {
               value={formData.degree}
               onChange={(e) => setFormData({ ...formData, degree: e.target.value })}
               placeholder="e.g. B.Tech"
-              className={`w-full bg-slate-950 border ${
+              className={`w-full bg-black border ${
                 errors.degree ? 'border-rose-500' : 'border-slate-800'
               } rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500`}
             />
@@ -209,7 +209,7 @@ export const AcademicInfoSection: React.FC = () => {
               value={formData.branch}
               onChange={(e) => setFormData({ ...formData, branch: e.target.value })}
               placeholder="e.g. Computer Science & Engineering"
-              className={`w-full bg-slate-950 border ${
+              className={`w-full bg-black border ${
                 errors.branch ? 'border-rose-500' : 'border-slate-800'
               } rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500`}
             />
@@ -221,7 +221,7 @@ export const AcademicInfoSection: React.FC = () => {
             <select
               value={formData.currentYear}
               onChange={(e) => setFormData({ ...formData, currentYear: e.target.value })}
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
+              className="w-full bg-black border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
             >
               <option value="">Select Year</option>
               <option value="1st Year">1st Year</option>
@@ -239,7 +239,7 @@ export const AcademicInfoSection: React.FC = () => {
               value={formData.currentSemester}
               onChange={(e) => setFormData({ ...formData, currentSemester: e.target.value })}
               placeholder="e.g. Semester 6"
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
+              className="w-full bg-black border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
             />
           </div>
 
@@ -250,7 +250,7 @@ export const AcademicInfoSection: React.FC = () => {
               value={formData.cgpa}
               onChange={(e) => setFormData({ ...formData, cgpa: e.target.value })}
               placeholder="e.g. 8.75"
-              className={`w-full bg-slate-950 border ${
+              className={`w-full bg-black border ${
                 errors.cgpa ? 'border-rose-500' : 'border-slate-800'
               } rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500`}
             />
@@ -266,7 +266,7 @@ export const AcademicInfoSection: React.FC = () => {
               value={formData.tenthPercentage}
               onChange={(e) => setFormData({ ...formData, tenthPercentage: e.target.value })}
               placeholder="e.g. 9.4 (CGPA) or 94.5 (%)"
-              className={`w-full bg-slate-950 border ${
+              className={`w-full bg-black border ${
                 errors.tenthPercentage ? 'border-rose-500' : 'border-slate-800'
               } rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500`}
             />
@@ -283,7 +283,7 @@ export const AcademicInfoSection: React.FC = () => {
               value={formData.twelfthPercentage}
               onChange={(e) => setFormData({ ...formData, twelfthPercentage: e.target.value })}
               placeholder="e.g. 9.2 (CGPA) or 92.0 (%)"
-              className={`w-full bg-slate-950 border ${
+              className={`w-full bg-black border ${
                 errors.twelfthPercentage ? 'border-rose-500' : 'border-slate-800'
               } rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500`}
             />

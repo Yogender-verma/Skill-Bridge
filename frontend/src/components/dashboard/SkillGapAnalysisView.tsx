@@ -53,7 +53,7 @@ export const SkillGapAnalysisView: React.FC<SkillGapAnalysisViewProps> = ({ onNa
           </p>
         </div>
 
-        <div className="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 text-left max-w-md mx-auto space-y-2.5 text-xs text-slate-300">
+        <div className="bg-black/80 border border-slate-800 rounded-2xl p-5 text-left max-w-md mx-auto space-y-2.5 text-xs text-slate-300">
           <div className="flex items-center gap-2 text-emerald-400 font-medium">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>Industry-required skills & proficiency levels</span>
@@ -108,7 +108,7 @@ export const SkillGapAnalysisView: React.FC<SkillGapAnalysisViewProps> = ({ onNa
           </div>
 
           {/* Saved Job Roles Only Dropdown / Selector */}
-          <div className="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 space-y-1.5 min-w-[280px] shadow-lg">
+          <div className="bg-black border border-slate-800 rounded-2xl p-3.5 space-y-1.5 min-w-[280px] shadow-lg">
             <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
               <SlidersHorizontal className="w-3 h-3 text-cyan-400" />
               <span>Target Career Role</span>
@@ -140,7 +140,7 @@ export const SkillGapAnalysisView: React.FC<SkillGapAnalysisViewProps> = ({ onNa
 
         {/* Industry Readiness Banner Card */}
         <div className="mt-8 pt-6 border-t border-slate-800/80 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-          <div className="md:col-span-4 bg-slate-950/80 border border-slate-800 rounded-2xl p-5 text-center flex flex-col justify-center space-y-1 shadow-inner">
+          <div className="md:col-span-4 bg-black/80 border border-slate-800 rounded-2xl p-5 text-center flex flex-col justify-center space-y-1 shadow-inner">
             <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Overall Industry Readiness</span>
             <div className="text-4xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-cyan-400 to-emerald-400 font-mono">
               {gapAnalysis.overallReadiness}%
@@ -167,7 +167,7 @@ export const SkillGapAnalysisView: React.FC<SkillGapAnalysisViewProps> = ({ onNa
             </div>
 
             {/* Overall Readiness Bar */}
-            <div className="w-full bg-slate-950 h-3.5 rounded-full overflow-hidden p-0.5 border border-slate-800">
+            <div className="w-full bg-black h-3.5 rounded-full overflow-hidden p-0.5 border border-slate-800">
               <div
                 className="bg-gradient-to-r from-amber-500 via-cyan-500 to-emerald-400 h-full rounded-full transition-all duration-500 ease-out shadow-lg"
                 style={{ width: `${gapAnalysis.overallReadiness}%` }}
@@ -175,7 +175,7 @@ export const SkillGapAnalysisView: React.FC<SkillGapAnalysisViewProps> = ({ onNa
             </div>
 
             {/* Tooltip Disclaimer */}
-            <div className="flex items-start gap-2 text-[11px] text-slate-400 bg-slate-950/40 p-2.5 rounded-xl border border-slate-800">
+            <div className="flex items-start gap-2 text-[11px] text-slate-400 bg-black/40 p-2.5 rounded-xl border border-slate-800">
               <Info className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
               <span>
                 <strong>SkillBridge Industry Benchmark:</strong> Industry requirements are benchmarked from current job-role expectations and may vary by company, technology stack, location and experience level.
@@ -202,7 +202,7 @@ export const SkillGapAnalysisView: React.FC<SkillGapAnalysisViewProps> = ({ onNa
         {/* Category-by-Category Skill List */}
         <div className="space-y-6">
           {gapAnalysis.categoryGroups.map((group, groupIdx) => (
-            <div key={groupIdx} className="bg-slate-950/60 border border-slate-800 rounded-2xl p-5 space-y-4">
+            <div key={groupIdx} className="bg-black/60 border border-slate-800 rounded-2xl p-5 space-y-4">
               <div className="flex items-center justify-between border-b border-slate-800/80 pb-2">
                 <h3 className="text-xs font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-cyan-400" />
@@ -272,7 +272,7 @@ export const SkillGapAnalysisView: React.FC<SkillGapAnalysisViewProps> = ({ onNa
                             <span>Industry Requirement</span>
                             <span className="text-indigo-400 font-bold">{item.requiredLevel}%</span>
                           </div>
-                          <div className="w-full bg-slate-950 h-2 rounded-full overflow-hidden border border-slate-800">
+                          <div className="w-full bg-black h-2 rounded-full overflow-hidden border border-slate-800">
                             <div className="bg-indigo-500 h-full rounded-full" style={{ width: `${item.requiredLevel}%` }} />
                           </div>
                         </div>
@@ -284,7 +284,7 @@ export const SkillGapAnalysisView: React.FC<SkillGapAnalysisViewProps> = ({ onNa
                               {item.studentLevel > 0 ? `${item.studentLevel}%` : '0% (Not Added)'}
                             </span>
                           </div>
-                          <div className="w-full bg-slate-950 h-2 rounded-full overflow-hidden border border-slate-800">
+                          <div className="w-full bg-black h-2 rounded-full overflow-hidden border border-slate-800">
                             <div
                               className={`h-full rounded-full ${
                                 item.studentLevel >= item.requiredLevel ? 'bg-emerald-400' : 'bg-amber-400'
@@ -353,7 +353,7 @@ export const SkillGapAnalysisView: React.FC<SkillGapAnalysisViewProps> = ({ onNa
               return (
                 <div
                   key={idx}
-                  className={`bg-slate-950/90 border rounded-2xl p-5 space-y-4 flex flex-col justify-between transition-all ${
+                  className={`bg-black/90 border rounded-2xl p-5 space-y-4 flex flex-col justify-between transition-all ${
                     isHighPriority
                       ? 'border-rose-500/30 hover:border-rose-500/50 shadow-md shadow-rose-950/20'
                       : 'border-slate-800 hover:border-amber-500/40'
@@ -446,7 +446,7 @@ export const SkillGapAnalysisView: React.FC<SkillGapAnalysisViewProps> = ({ onNa
               <div
                 key={index}
                 onClick={() => onNavigateTab && onNavigateTab('career-roadmap', skill)}
-                className="bg-slate-950/80 border border-indigo-500/30 rounded-2xl p-4 flex flex-col justify-between space-y-3 relative group hover:border-cyan-400 cursor-pointer transition-all hover:bg-slate-900 shadow-md"
+                className="bg-black/80 border border-indigo-500/30 rounded-2xl p-4 flex flex-col justify-between space-y-3 relative group hover:border-cyan-400 cursor-pointer transition-all hover:bg-slate-900 shadow-md"
                 title={`Click to view learning resources for ${skill}`}
               >
                 <div className="flex items-center justify-between">

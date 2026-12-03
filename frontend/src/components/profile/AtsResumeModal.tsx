@@ -68,7 +68,7 @@ export const AtsResumeModal: React.FC<AtsResumeModalProps> = ({ isOpen, onClose 
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
       <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-4xl shadow-2xl overflow-hidden my-6 flex flex-col max-h-[90vh] animate-in fade-in duration-200">
         
         {/* Modal Header */}
@@ -95,7 +95,7 @@ export const AtsResumeModal: React.FC<AtsResumeModalProps> = ({ isOpen, onClose 
         </div>
 
         {/* Toolbar Header Controls */}
-        <div className="p-3 bg-slate-950/80 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
+        <div className="p-3 bg-black/80 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
           <div className="flex items-center gap-2">
             <button
               onClick={() => setIsEditing(!isEditing)}
@@ -147,12 +147,12 @@ export const AtsResumeModal: React.FC<AtsResumeModalProps> = ({ isOpen, onClose 
         )}
 
         {/* Modal Main Body Content */}
-        <div className="p-6 overflow-y-auto flex-1 bg-slate-950/40 font-mono text-xs">
+        <div className="p-6 overflow-y-auto flex-1 bg-black/40 font-mono text-xs">
           {isEditing ? (
             <textarea
               value={resumeText}
               onChange={(e) => setResumeText(e.target.value)}
-              className="w-full h-full min-h-[420px] bg-slate-950 text-slate-200 border border-slate-800 rounded-xl p-4 focus:outline-none focus:border-indigo-500 font-mono text-xs leading-relaxed resize-none"
+              className="w-full h-full min-h-[420px] bg-black text-slate-200 border border-slate-800 rounded-xl p-4 focus:outline-none focus:border-indigo-500 font-mono text-xs leading-relaxed resize-none"
             />
           ) : (
             <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-8 text-slate-200 leading-relaxed space-y-4 max-w-3xl mx-auto shadow-inner">

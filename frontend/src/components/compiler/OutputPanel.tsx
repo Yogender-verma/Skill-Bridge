@@ -64,7 +64,7 @@ export const OutputPanel: React.FC<OutputPanelProps> = ({
   };
 
   return (
-    <div className="bg-slate-950 border border-slate-800 rounded-2xl flex flex-col h-full overflow-hidden shadow-2xl">
+    <div className="bg-black border border-slate-800 rounded-2xl flex flex-col h-full overflow-hidden shadow-2xl">
       
       {/* Output Panel Header Bar */}
       <div className="bg-slate-900/90 border-b border-slate-800 p-3 flex items-center justify-between shrink-0">

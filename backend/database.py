@@ -7,6 +7,7 @@ from sqlalchemy import create_engine, Column, String, DateTime, Boolean, Float, 
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.types import JSON
 from sqlalchemy.orm import declarative_base, sessionmaker, Session
+from fastapi import HTTPException
 
 logger = logging.getLogger("skillbridge.database")
 
@@ -33,30 +34,6 @@ class StudentProfileModel(Base):
 
 class CompanyProfileModel(Base):
     __tablename__ = "company_profiles"
-
-    uid = Column(String(128), primary_key=True, index=True)
-    profile_data = Column(JSONB, nullable=False)
-    updated_at = Column(DateTime(timezone=True), default=datetime.datetime.now, onupdate=datetime.datetime.now)
-
-class PlacementRecordModel(Base):
-    __tablename__ = "placement_records"
-
-    id = Column(String(128), primary_key=True, index=True)
-    college_uid = Column(String(128), nullable=False, index=True)
-    student_uid = Column(String(128), nullable=False, index=True)
-    student_name = Column(String(256))
-    department = Column(String(128))
-    company_name = Column(String(256))
-    role_title = Column(String(256))
-    package_lpa = Column(Float)
-    offer_date = Column(String(64))
-    status = Column(String(64), default="ACCEPTED")
-    is_demo = Column(Boolean, default=False, nullable=False, server_default="false")
-    created_at = Column(DateTime(timezone=True), default=datetime.datetime.now)
-    updated_at = Column(DateTime(timezone=True), default=datetime.datetime.now, onupdate=datetime.datetime.now)
-
-class CollegeProfileModel(Base):
-    __tablename__ = "college_profiles"
 
     uid = Column(String(128), primary_key=True, index=True)
     profile_data = Column(JSONB, nullable=False)
@@ -132,7 +109,6 @@ def init_db():
             conn.execute(text("ALTER TABLE interview_requests ADD COLUMN IF NOT EXISTS rating VARCHAR(64);"))
             conn.execute(text("ALTER TABLE interview_requests ADD COLUMN IF NOT EXISTS skill_match VARCHAR(64);"))
             conn.execute(text("ALTER TABLE interview_requests ADD COLUMN IF NOT EXISTS assessment_score VARCHAR(64);"))
-            conn.execute(text("ALTER TABLE placement_records ADD COLUMN IF NOT EXISTS is_demo BOOLEAN NOT NULL DEFAULT FALSE;"))
             conn.commit()
 
         SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
@@ -150,7 +126,7 @@ def get_db():
     if not db_initialized or SessionLocal is None:
         init_db()
     if not db_initialized:
-        raise RuntimeError(f"Database connection unavailable: {db_init_error}")
+        raise HTTPException(status_code=503, detail=f"Database connection unavailable: {db_init_error}")
     db = SessionLocal()
     try:
         yield db

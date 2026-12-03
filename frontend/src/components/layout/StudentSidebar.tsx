@@ -45,7 +45,7 @@ export const StudentSidebar: React.FC<StudentSidebarProps> = ({
 
   return (
     <aside 
-      className={`fixed top-0 left-0 bottom-0 w-64 bg-slate-950/95 border-r border-slate-800/80 backdrop-blur-xl z-50 flex flex-col justify-between transition-transform duration-300 ${
+      className={`fixed top-0 left-0 bottom-0 w-64 bg-black/95 border-r border-slate-800/80 backdrop-blur-xl z-50 flex flex-col justify-between transition-transform duration-300 ${
         mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
       }`}
     >

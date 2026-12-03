@@ -1,8 +1,8 @@
-# 🎓 SkillBridge (Portal for Academia - SIH 26044)
+# 🎓 SkillBridge
 
-> **AI-Powered Academic-Industry Skill Readiness & Talent Acquisition Ecosystem**
+> **AI-Powered Skill Readiness & Talent Acquisition Ecosystem**
 
-SkillBridge is an end-to-end platform bridging academia and industry. Built with a modern **FastAPI + PostgreSQL** microservices backend and a responsive **React 18 + Vite + TypeScript** frontend, it delivers automated ATS resume extraction, AI talent scoring, enterprise hiring workflows, and college skill gap analytics.
+SkillBridge is an end-to-end platform connecting students and employers. Built with a **FastAPI + PostgreSQL** backend and a **React 19 + Vite + TypeScript** frontend on a pure black glassmorphism theme, it delivers automated ATS resume extraction, AI talent scoring, personalized career roadmaps, and enterprise hiring workflows.
 
 ---
 
@@ -11,15 +11,13 @@ SkillBridge is an end-to-end platform bridging academia and industry. Built with
 ### 👨‍🎓 For Students
 - **ATS Resume Parsing**: Automated PDF & DOCX resume extraction using Google Gemini AI models.
 - **Skill Gap & Benchmark Analysis**: Real-time evaluation against target industry roles (Frontend, Full-Stack, Backend, DevOps, Data Science).
-- **Interactive Career Matrix**: Automated skill matrix mapping and ATS-compatible resume generator.
+- **Career Roadmap & Coding Practice**: Personalized learning roadmaps, built-in code compiler/assessments, and an ATS-compatible resume generator.
+- **Opportunity Discovery**: AI-assisted internship and job search matched against student skills and preferences.
 
 ### 🏢 For Enterprises & Recruiters
 - **AI Talent Match Scoring**: Algorithmic evaluation matching candidate proficiencies, project output, and academic performance against job requirements.
+- **Opportunity & Applicant Management**: Post internships or full-time roles, review ranked applicants, and inspect detailed candidate skill profiles.
 - **Candidate Evaluation Portal**: Enterprise interview scheduling, live feedback modal, and candidate pipeline tracking.
-
-### 🏛️ For Colleges & Institutions
-- **Institutional Skill Analytics**: Department-wise and batch-level skill breakdown and placement readiness metrics.
-- **Academic Benchmark Insights**: Actionable data on missing industry skills across student cohorts.
 
 ---
 
@@ -27,13 +25,13 @@ SkillBridge is an end-to-end platform bridging academia and industry. Built with
 
 | Domain | Technology |
 | :--- | :--- |
-| **Frontend Framework** | React 18, TypeScript, Vite |
-| **UI & Styling** | Vanilla CSS, Tailwind CSS, Lucide Icons, Glassmorphism UI |
+| **Frontend Framework** | React 19, TypeScript, Vite 8 |
+| **UI & Styling** | Tailwind CSS v4, CSS3, Lucide Icons, Black Glassmorphism UI |
 | **Backend Framework** | FastAPI (Python 3.10+), Uvicorn |
 | **Database & ORM** | PostgreSQL, SQLAlchemy |
-| **AI & ML Integration** | Google Gemini API (Document & Text Understanding) |
-| **Authentication & Auth** | Firebase Authentication |
-| **Testing Suite** | Pytest, Async API test suite |
+| **AI & ML Integration** | Google Gemini API (Document Parsing & Opportunity Search) |
+| **Authentication** | Firebase Authentication |
+| **Testing & Linting** | Pytest, Oxlint |
 
 ---
 
@@ -41,9 +39,9 @@ SkillBridge is an end-to-end platform bridging academia and industry. Built with
 
 ```mermaid
 graph TD
-    User([Student / Recruiter / Admin]) --> Frontend[React 18 + Vite + TS Frontend]
+    User([Student / Recruiter]) --> Frontend[React 19 + Vite + TS Frontend]
     Frontend --> Auth[Firebase Auth]
-    Frontend --> API[FastAPI Microservice Layer]
+    Frontend --> API[FastAPI Backend API]
     API --> Scoring[AI Talent Scoring Engine]
     API --> Gemini[Google Gemini AI Service]
     API --> DB[(PostgreSQL Database)]
@@ -56,7 +54,7 @@ graph TD
 ### Prerequisites
 - **Node.js**: v18.0.0+
 - **Python**: v3.10+
-- **PostgreSQL**: v14+ (or local SQLite fallback)
+- **PostgreSQL**: v14+
 
 ### 1. Environment Setup
 Copy the environment template and fill in your credentials:
@@ -74,7 +72,11 @@ python -m venv venv
 source venv/bin/activate
 
 pip install -r requirements.txt
+# Optional demo data seeding:
 python seed_demo_students.py
+python seed_demo_companies.py
+python seed_demo_interviews.py
+
 uvicorn main:app --reload --port 8000
 ```
 
@@ -88,7 +90,7 @@ Open `http://localhost:5173` in your browser.
 
 ---
 
-## 🧪 Testing
+## 🧪 Testing & Verification
 
 Run the automated backend test suite:
 ```bash
@@ -96,7 +98,14 @@ cd backend
 pytest
 ```
 
+Build and type-check the frontend:
+```bash
+cd frontend
+npm run build
+npm run lint
+```
+
 ---
 
 ## 📄 License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License.

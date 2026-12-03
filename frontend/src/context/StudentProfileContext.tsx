@@ -144,7 +144,7 @@ export const StudentProfileProvider: React.FC<{ children: React.ReactNode }> = (
               if (parsedLocal.appliedOpportunities) {
                 mergedLocalApplications = { ...parsedLocal.appliedOpportunities, ...mergedLocalApplications };
               }
-            } catch (e) { /* ignore */ }
+            } catch { /* ignore */ }
           }
 
           const authoritative: StudentProfile = {
@@ -178,7 +178,7 @@ export const StudentProfileProvider: React.FC<{ children: React.ReactNode }> = (
           if (saved) {
             try {
               currentData = JSON.parse(saved);
-            } catch (e) { /* ignore */ }
+            } catch { /* ignore */ }
           }
           // Seed database with current data
           saveProfileToBackend(user.uid, currentData).catch((err) => {
@@ -196,7 +196,7 @@ export const StudentProfileProvider: React.FC<{ children: React.ReactNode }> = (
     return () => {
       isMounted = false;
     };
-  }, [user?.uid]);
+  }, [user?.uid, user?.displayName, user?.email]);
 
   const [saveMessage, setSaveMessage] = useState<{ text: string; type: 'success' | 'error' | 'saving' } | null>(null);
 

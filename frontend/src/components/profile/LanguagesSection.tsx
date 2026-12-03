@@ -86,7 +86,7 @@ export const LanguagesSection: React.FC = () => {
 
       {/* Languages List */}
       {profile.languages.length === 0 ? (
-        <div className="text-center py-8 bg-slate-950/40 rounded-2xl border border-dashed border-slate-800 space-y-3">
+        <div className="text-center py-8 bg-black/40 rounded-2xl border border-dashed border-slate-800 space-y-3">
           <div className="w-12 h-12 rounded-full bg-teal-500/10 text-teal-400 flex items-center justify-center mx-auto">
             <Globe2 className="w-6 h-6" />
           </div>
@@ -108,7 +108,7 @@ export const LanguagesSection: React.FC = () => {
           {profile.languages.map((lang) => (
             <div
               key={lang.id}
-              className="bg-slate-950/80 border border-slate-800 hover:border-slate-700 rounded-xl px-4 py-3 flex items-center gap-3 transition-all group"
+              className="bg-black/80 border border-slate-800 hover:border-slate-700 rounded-xl px-4 py-3 flex items-center gap-3 transition-all group"
             >
               <Globe2 className="w-4 h-4 text-teal-400 shrink-0" />
               <span className="text-sm font-bold text-white group-hover:text-teal-300 transition-colors">
@@ -155,7 +155,7 @@ export const LanguagesSection: React.FC = () => {
                   value={formData.language}
                   onChange={(e) => setFormData({ ...formData, language: e.target.value })}
                   placeholder="e.g. English, Hindi, German, Japanese"
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-teal-500"
+                  className="w-full bg-black border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-teal-500"
                   autoFocus
                 />
                 {error && <p className="text-xs text-rose-400 mt-1">{error}</p>}

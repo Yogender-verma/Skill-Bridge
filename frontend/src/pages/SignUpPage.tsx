@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { getRoleDashboard } from '../components/auth/ProtectedRoute';
-import { Compass, User, Mail, Lock, Building, GraduationCap, ArrowRight, Loader2, AlertCircle, Eye, EyeOff, Building2, School } from 'lucide-react';
+import { getRoleDashboard } from '../utils/authRedirect';
+import { Compass, User, Mail, Lock, Building, GraduationCap, ArrowRight, Loader2, AlertCircle, Eye, EyeOff, Building2 } from 'lucide-react';
 
-type UserRole = 'student' | 'company' | 'college';
+type UserRole = 'student' | 'company';
 
 export const SignUpPage: React.FC = () => {
   const { signup, loginWithGoogle, error, clearError, isDemoMode } = useAuth();
@@ -35,11 +35,6 @@ export const SignUpPage: React.FC = () => {
       label: 'Company',
       tagline: 'Company / Employer Account',
       description: 'Create an industry recruiter profile to post jobs & match student skill scores.'
-    },
-    college: {
-      label: 'College',
-      tagline: 'College / Academia Account',
-      description: 'Create an institutional account to track student progress & placement analytics.'
     }
   };
 
@@ -86,7 +81,7 @@ export const SignUpPage: React.FC = () => {
         course: formData.course.trim(),
       }, selectedRole);
       navigate(getRoleDashboard(selectedRole), { replace: true });
-    } catch (err: any) {
+    } catch {
       // Error handles inside context
     } finally {
       setSubmitting(false);
@@ -99,7 +94,7 @@ export const SignUpPage: React.FC = () => {
       setGoogleSubmitting(true);
       await loginWithGoogle(selectedRole);
       navigate(getRoleDashboard(selectedRole), { replace: true });
-    } catch (err: any) {
+    } catch {
       // Handled in context
     } finally {
       setGoogleSubmitting(false);
@@ -107,7 +102,7 @@ export const SignUpPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 relative glow-gradient">
+    <div className="min-h-screen bg-black flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 relative glow-gradient">
       
       {/* Top Header Link */}
       <div className="absolute top-6 left-6">
@@ -140,12 +135,12 @@ export const SignUpPage: React.FC = () => {
         {/* Card Form */}
         <div className="glass-panel p-8 rounded-2xl border border-slate-800 shadow-2xl space-y-6">
           
-          {/* Role Selection Tabs (3 Options: Student, Company, College) */}
+          {/* Role Selection Tabs (2 Options: Student, Company) */}
           <div className="space-y-3">
             <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider text-center">
               Select Account Type
             </label>
-            <div className="grid grid-cols-3 gap-1.5 p-1.5 bg-slate-900/90 rounded-xl border border-slate-800 text-xs">
+            <div className="grid grid-cols-2 gap-1.5 p-1.5 bg-slate-900/90 rounded-xl border border-slate-800 text-xs">
               <button
                 type="button"
                 onClick={() => {
@@ -177,22 +172,6 @@ export const SignUpPage: React.FC = () => {
                 <Building2 className="w-4 h-4 shrink-0" />
                 <span>Company</span>
               </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedRole('college');
-                  if (error) clearError();
-                }}
-                className={`flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2.5 px-2 rounded-lg font-medium transition-all ${
-                  selectedRole === 'college'
-                    ? 'bg-emerald-600 text-white shadow-md'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
-                }`}
-              >
-                <School className="w-4 h-4 shrink-0" />
-                <span>College</span>
-              </button>
             </div>
 
             <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-center space-y-1">
@@ -217,7 +196,7 @@ export const SignUpPage: React.FC = () => {
             {/* Full Name */}
             <div>
               <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
-                {selectedRole === 'company' ? 'Company Name *' : selectedRole === 'college' ? 'Institution Name *' : 'Full Name *'}
+                {selectedRole === 'company' ? 'Company Name *' : 'Full Name *'}
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
@@ -228,7 +207,7 @@ export const SignUpPage: React.FC = () => {
                   name="fullName"
                   value={formData.fullName}
                   onChange={handleChange}
-                  placeholder={selectedRole === 'company' ? 'e.g. Acme Tech Solutions' : selectedRole === 'college' ? 'e.g. National Tech University' : 'e.g. Rahul Sharma'}
+                  placeholder={selectedRole === 'company' ? 'e.g. Acme Tech Solutions' : 'e.g. Rahul Sharma'}
                   className="w-full pl-10 pr-4 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors"
                   required
                 />
@@ -249,7 +228,7 @@ export const SignUpPage: React.FC = () => {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder={selectedRole === 'company' ? 'recruiter@company.com' : selectedRole === 'college' ? 'admin@university.edu' : 'student@university.edu'}
+                  placeholder={selectedRole === 'company' ? 'recruiter@company.com' : 'student@university.edu'}
                   className="w-full pl-10 pr-4 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors"
                   required
                 />
@@ -377,7 +356,7 @@ export const SignUpPage: React.FC = () => {
           {/* Divider */}
           <div className="relative flex items-center justify-center my-4">
             <div className="border-t border-slate-800 w-full"></div>
-            <span className="bg-slate-950 px-3 text-[11px] font-semibold tracking-wider text-slate-500 uppercase absolute">
+            <span className="bg-black px-3 text-[11px] font-semibold tracking-wider text-slate-500 uppercase absolute">
               OR
             </span>
           </div>

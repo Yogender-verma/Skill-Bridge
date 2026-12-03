@@ -98,7 +98,7 @@ export const SkillGapsCard: React.FC<SkillGapsCardProps> = ({ onNavigateTab }) =
                   </div>
 
                   {/* Progress Visual Delta Bar */}
-                  <div className="w-full bg-slate-950 h-2 rounded-full overflow-hidden flex">
+                  <div className="w-full bg-black h-2 rounded-full overflow-hidden flex">
                     <div 
                       className={`h-full ${isHigh ? 'bg-red-500' : 'bg-amber-500'}`} 
                       style={{ width: `${gap.studentLevel}%` }}

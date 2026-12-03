@@ -209,7 +209,7 @@ export const CompanyDashboardPage: React.FC = () => {
         <div className="bg-slate-900/90 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs text-slate-300">
-              <thead className="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
+              <thead className="bg-black text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
                 <tr>
                   <th className="py-3 px-4">Candidate Name</th>
                   <th className="py-3 px-4">Target Internship</th>
@@ -297,7 +297,7 @@ export const CompanyDashboardPage: React.FC = () => {
         <div className="bg-slate-900/90 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs text-slate-300">
-              <thead className="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
+              <thead className="bg-black text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
                 <tr>
                   <th className="py-3 px-4">Candidate Name</th>
                   <th className="py-3 px-4">Position Applied</th>

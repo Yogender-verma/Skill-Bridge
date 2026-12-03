@@ -5,12 +5,11 @@ import path from 'path'
 
 // https://vite.dev/config/
 export default defineConfig({
-  envDir: path.resolve(import.meta.dirname || __dirname, '..'),
+  envDir: path.resolve(import.meta.dirname, '..'),
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
-      '@': path.resolve(import.meta.dirname || __dirname, './src'),
+      '@': path.resolve(import.meta.dirname, './src'),
     },
   },
 })
-

@@ -103,7 +103,7 @@ export const ProfileHeaderCard: React.FC = () => {
         </div>
 
         {/* Dynamic Profile Completion Box */}
-        <div className="lg:col-span-5 bg-slate-950/60 border border-slate-800/80 rounded-xl p-5 flex flex-col justify-between space-y-4">
+        <div className="lg:col-span-5 bg-black/60 border border-slate-800/80 rounded-xl p-5 flex flex-col justify-between space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Award className="w-5 h-5 text-amber-400" />

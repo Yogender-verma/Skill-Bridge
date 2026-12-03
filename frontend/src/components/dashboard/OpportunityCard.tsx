@@ -80,7 +80,7 @@ export const OpportunityCard: React.FC<OpportunityCardProps> = ({
         </h4>
 
         {/* Info Grid */}
-        <div className="grid grid-cols-2 gap-y-1.5 gap-x-2 text-xs text-slate-400 mb-3 bg-slate-950/50 p-2.5 rounded-xl border border-slate-800/80">
+        <div className="grid grid-cols-2 gap-y-1.5 gap-x-2 text-xs text-slate-400 mb-3 bg-black/50 p-2.5 rounded-xl border border-slate-800/80">
           <div className="flex items-center gap-1.5">
             <MapPin className="w-3.5 h-3.5 text-sky-400 shrink-0" />
             <span className="truncate">{opportunity.location}</span>

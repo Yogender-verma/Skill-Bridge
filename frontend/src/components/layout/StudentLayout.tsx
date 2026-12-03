@@ -52,7 +52,7 @@ export const StudentLayout: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-black text-slate-100 flex flex-col lg:flex-row">
       {/* Student Portal Sidebar */}
       <StudentSidebar 
         activeTab={activeTab} 

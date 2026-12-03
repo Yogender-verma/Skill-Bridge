@@ -1,4 +1,4 @@
-export type UserRole = 'student' | 'company' | 'college';
+export type UserRole = 'student' | 'company';
 
 export interface AuthUser {
   id: string;

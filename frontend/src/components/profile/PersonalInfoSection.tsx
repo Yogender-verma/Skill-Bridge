@@ -217,7 +217,7 @@ export const PersonalInfoSection: React.FC = () => {
               type="text"
               value={formData.fullName}
               onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-              className={`w-full bg-slate-950 border ${
+              className={`w-full bg-black border ${
                 errors.fullName ? 'border-rose-500' : 'border-slate-800'
               } rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500`}
             />
@@ -230,7 +230,7 @@ export const PersonalInfoSection: React.FC = () => {
               type="email"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className={`w-full bg-slate-950 border ${
+              className={`w-full bg-black border ${
                 errors.email ? 'border-rose-500' : 'border-slate-800'
               } rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500`}
             />
@@ -244,7 +244,7 @@ export const PersonalInfoSection: React.FC = () => {
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
               placeholder="e.g. +91 9876543210"
-              className={`w-full bg-slate-950 border ${
+              className={`w-full bg-black border ${
                 errors.phone ? 'border-rose-500' : 'border-slate-800'
               } rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500`}
             />
@@ -257,7 +257,7 @@ export const PersonalInfoSection: React.FC = () => {
               type="date"
               value={formData.dob}
               onChange={(e) => setFormData({ ...formData, dob: e.target.value })}
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
+              className="w-full bg-black border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
             />
           </div>
 
@@ -266,7 +266,7 @@ export const PersonalInfoSection: React.FC = () => {
             <select
               value={formData.gender}
               onChange={(e) => setFormData({ ...formData, gender: e.target.value })}
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
+              className="w-full bg-black border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
             >
               <option value="">Select Gender</option>
               <option value="Male">Male</option>
@@ -283,7 +283,7 @@ export const PersonalInfoSection: React.FC = () => {
               value={formData.city}
               onChange={(e) => setFormData({ ...formData, city: e.target.value })}
               placeholder="e.g. Hyderabad"
-              className={`w-full bg-slate-950 border ${
+              className={`w-full bg-black border ${
                 errors.city ? 'border-rose-500' : 'border-slate-800'
               } rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500`}
             />
@@ -297,7 +297,7 @@ export const PersonalInfoSection: React.FC = () => {
               value={formData.state}
               onChange={(e) => setFormData({ ...formData, state: e.target.value })}
               placeholder="e.g. Telangana"
-              className={`w-full bg-slate-950 border ${
+              className={`w-full bg-black border ${
                 errors.state ? 'border-rose-500' : 'border-slate-800'
               } rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500`}
             />
@@ -311,7 +311,7 @@ export const PersonalInfoSection: React.FC = () => {
               value={formData.country}
               onChange={(e) => setFormData({ ...formData, country: e.target.value })}
               placeholder="e.g. India"
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
+              className="w-full bg-black border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
             />
           </div>
 
@@ -322,7 +322,7 @@ export const PersonalInfoSection: React.FC = () => {
               value={formData.avatarUrl}
               onChange={(e) => setFormData({ ...formData, avatarUrl: e.target.value })}
               placeholder="https://..."
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
+              className="w-full bg-black border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
             />
           </div>
 
@@ -333,7 +333,7 @@ export const PersonalInfoSection: React.FC = () => {
               value={formData.linkedInUrl || ''}
               onChange={(e) => setFormData({ ...formData, linkedInUrl: e.target.value })}
               placeholder="https://linkedin.com/in/..."
-              className={`w-full bg-slate-950 border ${
+              className={`w-full bg-black border ${
                 errors.linkedInUrl ? 'border-rose-500' : 'border-slate-800'
               } rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500`}
             />
@@ -347,7 +347,7 @@ export const PersonalInfoSection: React.FC = () => {
               value={formData.gitHubUrl || ''}
               onChange={(e) => setFormData({ ...formData, gitHubUrl: e.target.value })}
               placeholder="https://github.com/..."
-              className={`w-full bg-slate-950 border ${
+              className={`w-full bg-black border ${
                 errors.gitHubUrl ? 'border-rose-500' : 'border-slate-800'
               } rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500`}
             />
@@ -361,7 +361,7 @@ export const PersonalInfoSection: React.FC = () => {
               value={formData.portfolioUrl || ''}
               onChange={(e) => setFormData({ ...formData, portfolioUrl: e.target.value })}
               placeholder="https://yourportfolio.dev"
-              className={`w-full bg-slate-950 border ${
+              className={`w-full bg-black border ${
                 errors.portfolioUrl ? 'border-rose-500' : 'border-slate-800'
               } rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500`}
             />

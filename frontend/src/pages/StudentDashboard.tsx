@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { StudentSidebar } from '../components/layout/StudentSidebar';
 import { StudentHeader } from '../components/layout/StudentHeader';
@@ -38,13 +38,15 @@ interface StudentDashboardProps {
 
 export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialTab = 'dashboard', standalone = false }) => {
   const [activeTab, setActiveTab] = useState<string>(initialTab);
+  const [prevInitialTab, setPrevInitialTab] = useState<string>(initialTab);
   const [focusedSkill, setFocusedSkill] = useState<string | undefined>(undefined);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const navigate = useNavigate();
 
-  useEffect(() => {
+  if (initialTab !== prevInitialTab) {
+    setPrevInitialTab(initialTab);
     setActiveTab(initialTab);
-  }, [initialTab]);
+  }
 
   const handleNavigateTab = (tab: string, skill?: string) => {
     setActiveTab(tab);
@@ -95,7 +97,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialTab =
   const mainContent = (
     <div className="space-y-8 max-w-7xl mx-auto w-full">
       {/* TAB 1: MAIN DASHBOARD HUB — ONLY LEVEL 1, SKILL PROFILE, & TOP GAPS */}
-      {(activeTab === 'dashboard' || activeTab === 'dashboard') && (
+      {activeTab === 'dashboard' && (
         <div className="space-y-8 animate-in fade-in duration-300">
           
           {/* Current Student Level & Metrics */}
@@ -105,7 +107,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialTab =
                 <Sparkles className="w-4 h-4 text-indigo-400" />
                 Current Student Status & Level
               </h2>
-              <span className="text-xs text-slate-400 font-mono">Live SIH 26044 Data</span>
+              <span className="text-xs text-slate-400 font-mono">Live SkillBridge Data</span>
             </div>
             <OverviewCards onNavigateTab={handleNavigateTab} />
           </section>
@@ -318,7 +320,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialTab =
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col lg:flex-row selection:bg-indigo-600 selection:text-white">
+    <div className="min-h-screen bg-black text-slate-100 flex flex-col lg:flex-row selection:bg-indigo-600 selection:text-white">
       
       {/* 1. Left Fixed Sidebar */}
       <StudentSidebar 
@@ -332,7 +334,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ initialTab =
       {mobileMenuOpen && (
         <div 
           onClick={() => setMobileMenuOpen(false)}
-          className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-40 lg:hidden"
+          className="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 lg:hidden"
         />
       )}
 

@@ -99,7 +99,7 @@ export const TechnicalSkillsSection: React.FC = () => {
 
       {/* Skills Grid */}
       {profile.technicalSkills.length === 0 ? (
-        <div className="text-center py-10 bg-slate-950/40 rounded-2xl border border-dashed border-slate-800 space-y-3">
+        <div className="text-center py-10 bg-black/40 rounded-2xl border border-dashed border-slate-800 space-y-3">
           <div className="w-12 h-12 rounded-full bg-cyan-500/10 text-cyan-400 flex items-center justify-center mx-auto">
             <Zap className="w-6 h-6" />
           </div>
@@ -123,7 +123,7 @@ export const TechnicalSkillsSection: React.FC = () => {
             return (
               <div
                 key={skill.id}
-                className="bg-slate-950/80 border border-slate-800 rounded-xl p-4 hover:border-slate-700 transition-all flex flex-col justify-between group relative"
+                className="bg-black/80 border border-slate-800 rounded-xl p-4 hover:border-slate-700 transition-all flex flex-col justify-between group relative"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
@@ -190,7 +190,7 @@ export const TechnicalSkillsSection: React.FC = () => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. React, Python, Docker"
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
+                  className="w-full bg-black border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
                 />
                 {error && <p className="text-xs text-rose-400 mt-1">{error}</p>}
               </div>
@@ -200,7 +200,7 @@ export const TechnicalSkillsSection: React.FC = () => {
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value as any)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
+                  className="w-full bg-black border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
                 >
                   <option value="Programming">Programming</option>
                   <option value="Web Development">Web Development</option>
@@ -215,7 +215,7 @@ export const TechnicalSkillsSection: React.FC = () => {
                 <select
                   value={proficiency}
                   onChange={(e) => setProficiency(e.target.value as ProficiencyLevel)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
+                  className="w-full bg-black border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
                 >
                   <option value="Beginner">Beginner (25%)</option>
                   <option value="Intermediate">Intermediate (50%)</option>

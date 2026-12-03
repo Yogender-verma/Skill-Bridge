@@ -55,7 +55,7 @@ const steps: Step[] = [
 
 export const HowItWorksSection: React.FC = () => {
   return (
-    <section id="how-it-works" className="py-20 md:py-28 bg-slate-900/60 relative overflow-hidden border-y border-slate-800/80">
+    <section id="how-it-works" className="py-20 md:py-28 bg-black relative overflow-hidden border-y border-slate-800/80">
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         

@@ -62,7 +62,7 @@ export const CandidateProfileModal: React.FC<CandidateProfileModalProps> = ({
   const assessmentDetails = applicant.assessmentDetails || {
     testScore: applicant.assessmentScore,
     testCasesPassed: `${Math.round((applicant.assessmentScore / 100) * 20)} / 20 Passed`,
-    executionTimeMs: Math.floor(Math.random() * 30) + 25,
+    executionTimeMs: 25 + ((applicant.assessmentScore || 0) % 30),
     timeComplexity: 'O(N log N)',
     codeQualityRating: 'A+ (Clean Code Compliant)',
     solvedTopics: ['Data Structures', 'Async Programming', 'Dynamic Programming', 'REST API Design']
@@ -100,7 +100,7 @@ export const CandidateProfileModal: React.FC<CandidateProfileModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-fadeIn">
       
       {/* Modal Container */}
       <div className="relative w-full max-w-4xl bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden text-slate-200 my-8">
@@ -126,7 +126,7 @@ export const CandidateProfileModal: React.FC<CandidateProfileModalProps> = ({
             <div className="flex items-end gap-4">
               <div className="relative">
                 <div className="w-24 h-24 rounded-2xl bg-gradient-to-tr from-sky-600 to-indigo-600 p-1 shadow-2xl">
-                  <div className="w-full h-full rounded-xl bg-slate-950 flex items-center justify-center text-3xl font-black text-white uppercase tracking-wider">
+                  <div className="w-full h-full rounded-xl bg-black flex items-center justify-center text-3xl font-black text-white uppercase tracking-wider">
                     {applicant.name.charAt(0)}
                   </div>
                 </div>
@@ -230,7 +230,7 @@ export const CandidateProfileModal: React.FC<CandidateProfileModalProps> = ({
           </div>
 
           {/* Applied Opportunity Sub-bar */}
-          <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="p-3.5 rounded-2xl bg-black/80 border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-3">
               <span className="text-slate-400">Applied Role:</span>
               <span className="font-bold text-white text-sm">{applicant.opportunityTitle}</span>
@@ -264,7 +264,7 @@ export const CandidateProfileModal: React.FC<CandidateProfileModalProps> = ({
         </div>
 
         {/* Tab Navigation Menu */}
-        <div className="px-6 sm:px-8 border-b border-slate-800 bg-slate-950/50">
+        <div className="px-6 sm:px-8 border-b border-slate-800 bg-black/50">
           <div className="flex space-x-6 text-xs font-semibold">
             {[
               { id: 'overview', label: 'Skills & Match Overview', icon: Sparkles },
@@ -300,7 +300,7 @@ export const CandidateProfileModal: React.FC<CandidateProfileModalProps> = ({
               
               {/* 4 Summary Score Cards */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
+                <div className="p-4 rounded-2xl bg-black border border-slate-800 space-y-1">
                   <span className="text-[11px] font-semibold text-slate-400">Skill Match Score</span>
                   <div className="flex items-baseline gap-1">
                     <span className="text-2xl font-black text-emerald-400">{applicant.matchScore}%</span>
@@ -308,7 +308,7 @@ export const CandidateProfileModal: React.FC<CandidateProfileModalProps> = ({
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
+                <div className="p-4 rounded-2xl bg-black border border-slate-800 space-y-1">
                   <span className="text-[11px] font-semibold text-slate-400">Compiler Test Score</span>
                   <div className="flex items-baseline gap-1">
                     <span className="text-2xl font-black text-sky-400">{applicant.assessmentScore}</span>
@@ -316,14 +316,14 @@ export const CandidateProfileModal: React.FC<CandidateProfileModalProps> = ({
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
+                <div className="p-4 rounded-2xl bg-black border border-slate-800 space-y-1">
                   <span className="text-[11px] font-semibold text-slate-400">Academic CGPA</span>
                   <div className="flex items-baseline gap-1">
                     <span className="text-2xl font-black text-indigo-400">{cgpa}</span>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
+                <div className="p-4 rounded-2xl bg-black border border-slate-800 space-y-1">
                   <span className="text-[11px] font-semibold text-slate-400">Pipeline Status</span>
                   <div className="pt-0.5">
                     <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase border ${getStatusColor(applicant.status)}`}>
@@ -349,7 +349,7 @@ export const CandidateProfileModal: React.FC<CandidateProfileModalProps> = ({
                   {applicant.skills.map((skill, index) => {
                     const prof = skill.proficiency || (skill.match ? 90 + (index % 8) : 65 + (index % 10));
                     return (
-                      <div key={index} className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                      <div key={index} className="p-3.5 rounded-xl bg-black border border-slate-800 space-y-2">
                         <div className="flex items-center justify-between text-xs">
                           <div className="flex items-center gap-2">
                             <span className={`w-2 h-2 rounded-full ${skill.match ? 'bg-emerald-400 shadow-sm shadow-emerald-400' : 'bg-amber-400'}`} />
@@ -381,7 +381,7 @@ export const CandidateProfileModal: React.FC<CandidateProfileModalProps> = ({
               </div>
 
               {/* Social & Portfolio Links */}
-              <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex flex-wrap items-center justify-between gap-4 text-xs">
+              <div className="p-4 rounded-2xl bg-black border border-slate-800 flex flex-wrap items-center justify-between gap-4 text-xs">
                 <span className="font-bold text-slate-300 uppercase tracking-wider">Social & Code Profiles:</span>
                 <div className="flex items-center gap-4">
                   <a 
@@ -430,7 +430,7 @@ export const CandidateProfileModal: React.FC<CandidateProfileModalProps> = ({
 
               <div className="space-y-4">
                 {projects.map((proj, idx) => (
-                  <div key={proj.id || idx} className="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-3 hover:border-slate-700 transition-all">
+                  <div key={proj.id || idx} className="p-5 rounded-2xl bg-black border border-slate-800 space-y-3 hover:border-slate-700 transition-all">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div>
                         <h4 className="text-base font-bold text-white">{proj.projectName}</h4>
@@ -526,7 +526,7 @@ export const CandidateProfileModal: React.FC<CandidateProfileModalProps> = ({
                 <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider">Evaluated Coding Competencies</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {assessmentDetails.solvedTopics.map((topic, i) => (
-                    <div key={i} className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between text-xs">
+                    <div key={i} className="p-3 rounded-xl bg-black border border-slate-800 flex items-center justify-between text-xs">
                       <span className="font-semibold text-white">{topic}</span>
                       <span className="text-emerald-400 text-[11px] font-bold flex items-center gap-1">
                         <CheckCircle2 className="w-3.5 h-3.5" /> 100% Passed
@@ -543,7 +543,7 @@ export const CandidateProfileModal: React.FC<CandidateProfileModalProps> = ({
             <div className="space-y-6">
               
               {/* Academic History */}
-              <div className="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-4">
+              <div className="p-5 rounded-2xl bg-black border border-slate-800 space-y-4">
                 <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
                   <GraduationCap className="w-4 h-4 text-sky-400" />
                   Academic History & College Credentials
@@ -581,7 +581,7 @@ export const CandidateProfileModal: React.FC<CandidateProfileModalProps> = ({
 
                 <div className="space-y-2">
                   {certifications.map((cert, idx) => (
-                    <div key={idx} className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between text-xs">
+                    <div key={idx} className="p-3.5 rounded-xl bg-black border border-slate-800 flex items-center justify-between text-xs">
                       <div className="flex items-center gap-3">
                         <Award className="w-4 h-4 text-amber-400 shrink-0" />
                         <span className="font-bold text-white">{cert}</span>
@@ -600,7 +600,7 @@ export const CandidateProfileModal: React.FC<CandidateProfileModalProps> = ({
         </div>
 
         {/* Modal Footer Recruiter Actions Bar */}
-        <div className="px-6 sm:px-8 py-4 bg-slate-950 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4">
+        <div className="px-6 sm:px-8 py-4 bg-black border-t border-slate-800 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-xs text-slate-400">
             <Sparkles className="w-4 h-4 text-sky-400" />
             <span>SkillBridge AI Match Index: <strong>{applicant.matchScore}% Match</strong></span>

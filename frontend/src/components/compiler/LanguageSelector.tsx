@@ -65,7 +65,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
-                      <span className="w-6 h-6 rounded-lg bg-slate-950 border border-slate-800 text-indigo-300 font-mono text-[10px] flex items-center justify-center">
+                      <span className="w-6 h-6 rounded-lg bg-black border border-slate-800 text-indigo-300 font-mono text-[10px] flex items-center justify-center">
                         {config.extension.replace('.', '').toUpperCase()}
                       </span>
                       <div>

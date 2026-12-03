@@ -82,7 +82,7 @@ export const SoftSkillsSection: React.FC = () => {
 
       {/* Skills Grid */}
       {profile.softSkills.length === 0 ? (
-        <div className="text-center py-8 bg-slate-950/40 rounded-2xl border border-dashed border-slate-800 space-y-3">
+        <div className="text-center py-8 bg-black/40 rounded-2xl border border-dashed border-slate-800 space-y-3">
           <div className="w-12 h-12 rounded-full bg-indigo-500/10 text-indigo-400 flex items-center justify-center mx-auto">
             <MessageSquare className="w-6 h-6" />
           </div>
@@ -104,7 +104,7 @@ export const SoftSkillsSection: React.FC = () => {
           {profile.softSkills.map((skill) => (
             <div
               key={skill.id}
-              className="bg-slate-950/80 border border-slate-800 hover:border-indigo-500/40 rounded-xl px-4 py-2.5 flex items-center gap-3 transition-all group"
+              className="bg-black/80 border border-slate-800 hover:border-indigo-500/40 rounded-xl px-4 py-2.5 flex items-center gap-3 transition-all group"
             >
               <div>
                 <span className="text-sm font-semibold text-white">{skill.name}</span>
@@ -153,7 +153,7 @@ export const SoftSkillsSection: React.FC = () => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Communication, Leadership, Adaptability"
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-black border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
                 />
                 {error && <p className="text-xs text-rose-400 mt-1">{error}</p>}
               </div>
@@ -163,7 +163,7 @@ export const SoftSkillsSection: React.FC = () => {
                 <select
                   value={proficiency}
                   onChange={(e) => setProficiency(e.target.value as ProficiencyLevel)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-black border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
                 >
                   <option value="Beginner">Beginner</option>
                   <option value="Intermediate">Intermediate</option>

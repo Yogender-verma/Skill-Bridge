@@ -61,7 +61,7 @@ export const RecommendedAssessments: React.FC<RecommendedAssessmentsProps> = ({
           return (
             <div
               key={q.id}
-              className="bg-slate-950/80 border border-slate-800 hover:border-cyan-500/40 rounded-xl p-3.5 space-y-2.5 transition-all flex flex-col justify-between group"
+              className="bg-black/80 border border-slate-800 hover:border-cyan-500/40 rounded-xl p-3.5 space-y-2.5 transition-all flex flex-col justify-between group"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">

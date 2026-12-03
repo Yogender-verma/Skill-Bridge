@@ -57,14 +57,14 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
   const lines = code.split('\n');
 
   return (
-    <div className={`flex flex-col bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl transition-all ${
+    <div className={`flex flex-col bg-black border border-slate-800 rounded-2xl overflow-hidden shadow-2xl transition-all ${
       isFullscreen ? 'fixed inset-4 z-50 rounded-3xl border-indigo-500/40' : 'h-full min-h-[460px]'
     }`}>
       
       {/* Editor Top Toolbar */}
       <div className="bg-slate-900/90 border-b border-slate-800 p-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-xs font-mono font-bold text-indigo-400">
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black border border-slate-800 text-xs font-mono font-bold text-indigo-400">
             <Code2 className="w-3.5 h-3.5" />
             <span>{config.defaultFilename}</span>
           </div>
@@ -77,7 +77,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
         <div className="flex flex-wrap items-center gap-2">
           
           {/* Font Size Selector */}
-          <div className="flex items-center gap-1 bg-slate-950 border border-slate-800 rounded-lg p-1 text-slate-400 text-xs">
+          <div className="flex items-center gap-1 bg-black border border-slate-800 rounded-lg p-1 text-slate-400 text-xs">
             <Type className="w-3.5 h-3.5 text-slate-400 ml-1" />
             <button
               onClick={() => setFontSize(Math.max(12, fontSize - 1))}
@@ -99,7 +99,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
           {/* Copy Code */}
           <button
             onClick={handleCopy}
-            className="p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-slate-300 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-all cursor-pointer"
+            className="p-2 bg-black hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-slate-300 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-all cursor-pointer"
             title="Copy code to clipboard"
           >
             {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-slate-400" />}
@@ -109,7 +109,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
           {/* Download Code */}
           <button
             onClick={handleDownload}
-            className="px-2.5 py-1.5 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-cyan-500/50 text-cyan-300 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shadow-sm"
+            className="px-2.5 py-1.5 bg-black hover:bg-slate-800 border border-slate-800 hover:border-cyan-500/50 text-cyan-300 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shadow-sm"
             title={`Download ${config.defaultFilename}`}
           >
             <Download className="w-3.5 h-3.5 text-cyan-400" />
@@ -120,7 +120,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
           {onReset && (
             <button
               onClick={onReset}
-              className="p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-white rounded-lg text-xs transition-all cursor-pointer"
+              className="p-2 bg-black hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-white rounded-lg text-xs transition-all cursor-pointer"
               title="Reset code template"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -130,7 +130,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
           {/* Clear Code */}
           <button
             onClick={() => onChangeCode('')}
-            className="p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-red-400 rounded-lg text-xs transition-all cursor-pointer"
+            className="p-2 bg-black hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-red-400 rounded-lg text-xs transition-all cursor-pointer"
             title="Clear editor"
           >
             <Trash2 className="w-3.5 h-3.5" />
@@ -139,7 +139,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
           {/* Fullscreen Toggle */}
           <button
             onClick={() => setIsFullscreen(!isFullscreen)}
-            className="p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-white rounded-lg text-xs transition-all cursor-pointer"
+            className="p-2 bg-black hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-white rounded-lg text-xs transition-all cursor-pointer"
             title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen Editor'}
           >
             {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
@@ -149,7 +149,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
       </div>
 
       {/* Code Textarea Body with Line Numbers */}
-      <div className="flex-1 relative flex overflow-hidden bg-slate-950">
+      <div className="flex-1 relative flex overflow-hidden bg-black">
         
         {/* Line Numbers Column */}
         <div className="w-12 bg-slate-900/60 border-r border-slate-800/80 text-slate-600 font-mono select-none text-right py-4 pr-3 text-xs leading-relaxed shrink-0">

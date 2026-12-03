@@ -79,7 +79,7 @@ export const AboutMeSection: React.FC = () => {
       </div>
 
       {!isEditing ? (
-        <div className="bg-slate-950/60 border border-slate-800/80 rounded-xl p-4 min-h-[100px]">
+        <div className="bg-black/60 border border-slate-800/80 rounded-xl p-4 min-h-[100px]">
           {currentAbout ? (
             <p className="text-sm text-slate-300 leading-relaxed whitespace-pre-line">{currentAbout}</p>
           ) : (
@@ -104,7 +104,7 @@ export const AboutMeSection: React.FC = () => {
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Introduce yourself, your academic background, core technical strengths, and career aspirations..."
-            className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-sm text-white focus:outline-none focus:border-emerald-500 transition-colors leading-relaxed"
+            className="w-full bg-black border border-slate-800 rounded-xl p-3.5 text-sm text-white focus:outline-none focus:border-emerald-500 transition-colors leading-relaxed"
           />
 
           <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-800/60">

@@ -58,7 +58,7 @@ export const StudentHeader: React.FC<StudentHeaderProps> = ({
   ];
 
   return (
-    <header className="bg-slate-950/80 border-b border-slate-800/80 sticky top-0 z-40 backdrop-blur-md px-4 sm:px-8 py-4 flex items-center justify-between">
+    <header className="bg-black/80 border-b border-slate-800/80 sticky top-0 z-40 backdrop-blur-md px-4 sm:px-8 py-4 flex items-center justify-between">
       
       {/* Left: Mobile Burger & Greeting */}
       <div className="flex items-center gap-4">
@@ -106,7 +106,7 @@ export const StudentHeader: React.FC<StudentHeaderProps> = ({
           </button>
 
           {notificationsOpen && (
-            <div className="absolute right-0 mt-2 w-80 bg-slate-950 border border-slate-800 rounded-2xl shadow-2xl p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+            <div className="absolute right-0 mt-2 w-80 bg-black border border-slate-800 rounded-2xl shadow-2xl p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
               <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-3">
                 <span className="text-xs font-bold text-white uppercase tracking-wider">Notifications</span>
                 <span className="text-[10px] bg-indigo-500/20 text-indigo-300 font-mono px-2 py-0.5 rounded-full font-bold">3 New</span>
@@ -166,7 +166,7 @@ export const StudentHeader: React.FC<StudentHeaderProps> = ({
           </button>
 
           {profileOpen && (
-            <div className="absolute right-0 mt-2 w-56 bg-slate-950 border border-slate-800 rounded-2xl shadow-2xl p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+            <div className="absolute right-0 mt-2 w-56 bg-black border border-slate-800 rounded-2xl shadow-2xl p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
               <div className="p-3 border-b border-slate-800/80 mb-1">
                 <p className="text-xs font-bold text-white">{displayName}</p>
                 <p className="text-[11px] text-slate-400 truncate">{profile.personalInfo.email || user?.email}</p>

@@ -25,20 +25,6 @@ import {
   CompanyProfilePage 
 } from './pages/CompanyPortalPages';
 
-// College Portal Components
-import { CollegeLayout } from './components/layout/CollegeLayout';
-import { CollegeDashboardPage } from './pages/CollegeDashboardPage';
-import { 
-  CollegeStudentsPage, 
-  CollegeSkillAnalyticsPage, 
-  CollegeInternshipsPage, 
-  CollegePlacementsPage, 
-  CollegeIndustryPage, 
-  CollegeCareerReadinessPage,
-  CollegeReportsPage, 
-  CollegeProfilePage 
-} from './pages/CollegePortalPages';
-
 export const App: React.FC = () => {
   return (
     <AuthProvider>
@@ -103,7 +89,7 @@ export const App: React.FC = () => {
                 <ProtectedRoute requireAuth={true} allowedRole="company">
                   <CompanyLayout />
                 </ProtectedRoute>
-              }
+              } 
             >
               <Route index element={<Navigate to="/company/dashboard" replace />} />
               <Route path="dashboard" element={<CompanyDashboardPage />} />
@@ -120,29 +106,6 @@ export const App: React.FC = () => {
               <Route path="*" element={<Navigate to="/company/dashboard" replace />} />
             </Route>
 
-            {/* 3. Protected College Portal Routes (/college/*) */}
-            <Route 
-              path="/college" 
-              element={
-                <ProtectedRoute requireAuth={true} allowedRole="college">
-                  <CollegeLayout />
-                </ProtectedRoute>
-              }
-            >
-              <Route index element={<Navigate to="/college/dashboard" replace />} />
-              <Route path="dashboard" element={<CollegeDashboardPage />} />
-              <Route path="students" element={<CollegeStudentsPage />} />
-              <Route path="skills" element={<CollegeSkillAnalyticsPage />} />
-              <Route path="internships" element={<CollegeInternshipsPage />} />
-              <Route path="placements" element={<CollegePlacementsPage />} />
-              <Route path="industry" element={<CollegeIndustryPage />} />
-              <Route path="companies" element={<Navigate to="/college/industry" replace />} />
-              <Route path="readiness" element={<CollegeCareerReadinessPage />} />
-              <Route path="reports" element={<CollegeReportsPage />} />
-              <Route path="profile" element={<CollegeProfilePage />} />
-              <Route path="*" element={<Navigate to="/college/dashboard" replace />} />
-            </Route>
-
             {/* Fallback Catch-all */}
             <Route path="*" element={<Navigate to="/login" replace />} />
           </Routes>
@@ -153,4 +116,3 @@ export const App: React.FC = () => {
 };
 
 export default App;
-

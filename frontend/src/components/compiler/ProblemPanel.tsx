@@ -21,7 +21,7 @@ export const ProblemPanel: React.FC<ProblemPanelProps> = ({
     <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-6 flex flex-col h-full overflow-y-auto custom-scrollbar shadow-2xl">
       
       {/* Mode Switcher Banner (Practice vs Assessment) */}
-      <div className="bg-slate-950/80 p-1.5 rounded-xl border border-slate-800 flex items-center justify-between gap-2 text-xs">
+      <div className="bg-black/80 p-1.5 rounded-xl border border-slate-800 flex items-center justify-between gap-2 text-xs">
         <button
           onClick={() => onToggleMode('practice')}
           className={`flex-1 py-2 px-3 rounded-lg font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
@@ -59,7 +59,7 @@ export const ProblemPanel: React.FC<ProblemPanelProps> = ({
               const q = questionsList.find(item => item.id === e.target.value);
               if (q) onSelectQuestion(q);
             }}
-            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold text-white outline-none focus:border-cyan-400"
+            className="w-full bg-black border border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold text-white outline-none focus:border-cyan-400"
           >
             {questionsList.map((q) => (
               <option key={q.id} value={q.id}>
@@ -109,7 +109,7 @@ export const ProblemPanel: React.FC<ProblemPanelProps> = ({
           </h3>
 
           {question.examples.map((ex, idx) => (
-            <div key={idx} className="bg-slate-950 border border-slate-850 rounded-xl p-3 space-y-1.5 font-mono text-xs">
+            <div key={idx} className="bg-black border border-slate-850 rounded-xl p-3 space-y-1.5 font-mono text-xs">
               <div className="text-slate-400 text-[11px]">
                 <strong className="text-slate-300">Input: </strong>
                 <span className="text-cyan-300">{ex.input}</span>

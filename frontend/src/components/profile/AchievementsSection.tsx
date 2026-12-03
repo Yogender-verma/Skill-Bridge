@@ -115,7 +115,7 @@ export const AchievementsSection: React.FC = () => {
 
       {/* List */}
       {profile.achievements.length === 0 ? (
-        <div className="text-center py-8 bg-slate-950/40 rounded-2xl border border-dashed border-slate-800 space-y-3">
+        <div className="text-center py-8 bg-black/40 rounded-2xl border border-dashed border-slate-800 space-y-3">
           <div className="w-12 h-12 rounded-full bg-yellow-500/10 text-yellow-400 flex items-center justify-center mx-auto">
             <Trophy className="w-6 h-6" />
           </div>
@@ -137,7 +137,7 @@ export const AchievementsSection: React.FC = () => {
           {profile.achievements.map((item) => (
             <div
               key={item.id}
-              className="bg-slate-950/80 border border-slate-800 hover:border-slate-700 rounded-xl p-5 flex flex-col justify-between transition-all group"
+              className="bg-black/80 border border-slate-800 hover:border-slate-700 rounded-xl p-5 flex flex-col justify-between transition-all group"
             >
               <div className="space-y-2">
                 <div className="flex items-start justify-between gap-2">
@@ -208,7 +208,7 @@ export const AchievementsSection: React.FC = () => {
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   placeholder="e.g. 1st Place - National Hackathon 2025"
-                  className={`w-full bg-slate-950 border ${
+                  className={`w-full bg-black border ${
                     errors.title ? 'border-rose-500' : 'border-slate-800'
                   } rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-yellow-500`}
                 />
@@ -222,7 +222,7 @@ export const AchievementsSection: React.FC = () => {
                   value={formData.organizationOrEvent}
                   onChange={(e) => setFormData({ ...formData, organizationOrEvent: e.target.value })}
                   placeholder="e.g. HackIndia 2025 / College Dean's Office"
-                  className={`w-full bg-slate-950 border ${
+                  className={`w-full bg-black border ${
                     errors.organizationOrEvent ? 'border-rose-500' : 'border-slate-800'
                   } rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-yellow-500`}
                 />
@@ -236,7 +236,7 @@ export const AchievementsSection: React.FC = () => {
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Details of the award, competition scale, position achieved..."
-                  className={`w-full bg-slate-950 border ${
+                  className={`w-full bg-black border ${
                     errors.description ? 'border-rose-500' : 'border-slate-800'
                   } rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-yellow-500`}
                 />
@@ -246,7 +246,7 @@ export const AchievementsSection: React.FC = () => {
               <div>
                 <label className="block text-xs font-semibold text-slate-300 mb-1">Attach Proof Document (Optional)</label>
                 <div className="flex items-center gap-3">
-                  <label className="cursor-pointer px-4 py-2 bg-slate-950 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white rounded-xl text-xs font-medium flex items-center gap-2 transition-colors">
+                  <label className="cursor-pointer px-4 py-2 bg-black border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white rounded-xl text-xs font-medium flex items-center gap-2 transition-colors">
                     <Upload className="w-4 h-4 text-yellow-400" /> Choose File
                     <input type="file" accept=".pdf,image/*" onChange={handleFileAttach} className="hidden" />
                   </label>

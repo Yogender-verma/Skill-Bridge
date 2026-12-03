@@ -49,12 +49,12 @@ export const OpportunityFilters: React.FC<OpportunityFiltersProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search role title, company, required skill (e.g. React, Python, Remote)..."
-            className="w-full pl-9 pr-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500"
+            className="w-full pl-9 pr-4 py-2.5 bg-black border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500"
           />
         </div>
 
         {/* Opportunity Type Pill Buttons */}
-        <div className="flex items-center gap-1.5 p-1 bg-slate-950 rounded-xl border border-slate-800 text-xs shrink-0">
+        <div className="flex items-center gap-1.5 p-1 bg-black rounded-xl border border-slate-800 text-xs shrink-0">
           <button
             onClick={() => setOpportunityType('all')}
             className={`px-3.5 py-1.5 rounded-lg font-bold transition-all ${
@@ -104,7 +104,7 @@ export const OpportunityFilters: React.FC<OpportunityFiltersProps> = ({
           <select
             value={workModeFilter}
             onChange={(e) => setWorkModeFilter(e.target.value)}
-            className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-sky-500"
+            className="w-full px-3 py-2 bg-black border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-sky-500"
           >
             <option value="all">All Modes</option>
             <option value="remote">Remote Only</option>
@@ -121,7 +121,7 @@ export const OpportunityFilters: React.FC<OpportunityFiltersProps> = ({
           <select
             value={sourceFilter}
             onChange={(e) => setSourceFilter(e.target.value)}
-            className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-sky-500"
+            className="w-full px-3 py-2 bg-black border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-sky-500"
           >
             <option value="all">All Platforms</option>
             <option value="LinkedIn">LinkedIn</option>
@@ -142,7 +142,7 @@ export const OpportunityFilters: React.FC<OpportunityFiltersProps> = ({
           <select
             value={minMatchFilter}
             onChange={(e) => setMinMatchFilter(Number(e.target.value))}
-            className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-sky-500"
+            className="w-full px-3 py-2 bg-black border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-sky-500"
           >
             <option value={0}>All Matches</option>
             <option value={50}>50%+ Match</option>
@@ -159,7 +159,7 @@ export const OpportunityFilters: React.FC<OpportunityFiltersProps> = ({
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-sky-500"
+            className="w-full px-3 py-2 bg-black border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-sky-500"
           >
             <option value="match">Highest Skill Match %</option>
             <option value="latest">Latest Posted</option>

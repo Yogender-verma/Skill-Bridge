@@ -9,7 +9,7 @@ export const ProductPreviewSection: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'overview' | 'gap' | 'roadmap'>('overview');
 
   return (
-    <section className="py-20 md:py-28 bg-slate-900/40 relative border-t border-slate-800/80">
+    <section className="py-20 md:py-28 bg-black relative border-t border-slate-800/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
@@ -29,7 +29,7 @@ export const ProductPreviewSection: React.FC = () => {
         <div className="glass-panel rounded-2xl border border-slate-800 shadow-2xl overflow-hidden max-w-5xl mx-auto">
           
           {/* Top Bar / App Header */}
-          <div className="bg-slate-950/90 border-b border-slate-800 px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="bg-black/90 border-b border-slate-800 px-6 py-4 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-sm">
                 SB
@@ -70,7 +70,7 @@ export const ProductPreviewSection: React.FC = () => {
           </div>
 
           {/* Main Dashboard Preview Content */}
-          <div className="p-6 sm:p-8 bg-slate-950/60">
+          <div className="p-6 sm:p-8 bg-black/60">
             
             {activeTab === 'overview' && (
               <div className="grid grid-cols-1 md:grid-cols-12 gap-6">

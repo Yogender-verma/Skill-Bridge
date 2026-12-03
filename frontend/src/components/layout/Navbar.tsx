@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Compass, Menu, X, ArrowRight, UserCircle, LogOut } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { getRoleDashboard } from '../auth/ProtectedRoute';
+import { getRoleDashboard } from '../../utils/authRedirect';
 
 export const Navbar: React.FC = () => {
   const { user, logout } = useAuth();
@@ -39,7 +39,7 @@ export const Navbar: React.FC = () => {
     <header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled 
-          ? 'bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80 py-3 shadow-lg shadow-black/40' 
+          ? 'bg-black/85 backdrop-blur-md border-b border-slate-800/80 py-3 shadow-lg shadow-black/40' 
           : 'bg-transparent py-5'
       }`}
     >
@@ -145,7 +145,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-slate-950/95 backdrop-blur-xl border-b border-slate-800 px-4 pt-4 pb-6 mt-3 space-y-4 animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="md:hidden bg-black/95 backdrop-blur-xl border-b border-slate-800 px-4 pt-4 pb-6 mt-3 space-y-4 animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="flex flex-col space-y-3">
             <a
               href="#features"

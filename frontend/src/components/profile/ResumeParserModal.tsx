@@ -32,7 +32,7 @@ export const ResumeParserModal: React.FC<ResumeParserModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
       <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-3xl shadow-2xl overflow-hidden my-8 animate-in fade-in duration-200">
         {/* Modal Header */}
         <div className="p-5 border-b border-slate-800 flex items-center justify-between bg-slate-900/90">
@@ -95,7 +95,7 @@ export const ResumeParserModal: React.FC<ResumeParserModalProps> = ({
 
               {/* Personal Info Summary */}
               {extractedData.personalInfo && (
-                <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-4 space-y-3">
+                <div className="bg-black/60 border border-slate-800 rounded-xl p-4 space-y-3">
                   <div className="flex items-center justify-between border-b border-slate-800/80 pb-2">
                     <div className="flex items-center gap-2 text-xs font-bold text-cyan-400">
                       <User className="w-4 h-4" /> Personal Information
@@ -132,7 +132,7 @@ export const ResumeParserModal: React.FC<ResumeParserModalProps> = ({
 
               {/* Academic Credentials */}
               {extractedData.academicInfo && (
-                <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-4 space-y-3">
+                <div className="bg-black/60 border border-slate-800 rounded-xl p-4 space-y-3">
                   <div className="flex items-center justify-between border-b border-slate-800/80 pb-2">
                     <div className="flex items-center gap-2 text-xs font-bold text-cyan-400">
                       <GraduationCap className="w-4 h-4" /> Academic Credentials
@@ -163,7 +163,7 @@ export const ResumeParserModal: React.FC<ResumeParserModalProps> = ({
 
               {/* Technical Skills */}
               {extractedData.technicalSkills && extractedData.technicalSkills.length > 0 && (
-                <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-4 space-y-3">
+                <div className="bg-black/60 border border-slate-800 rounded-xl p-4 space-y-3">
                   <div className="flex items-center justify-between border-b border-slate-800/80 pb-2">
                     <div className="flex items-center gap-2 text-xs font-bold text-cyan-400">
                       <Code className="w-4 h-4" /> Technical Skills Populated ({extractedData.technicalSkills.length})
@@ -191,7 +191,7 @@ export const ResumeParserModal: React.FC<ResumeParserModalProps> = ({
 
               {/* Projects */}
               {extractedData.projects && extractedData.projects.length > 0 && (
-                <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-4 space-y-3">
+                <div className="bg-black/60 border border-slate-800 rounded-xl p-4 space-y-3">
                   <div className="flex items-center justify-between border-b border-slate-800/80 pb-2">
                     <div className="flex items-center gap-2 text-xs font-bold text-cyan-400">
                       <FolderGit2 className="w-4 h-4" /> Projects Added ({extractedData.projects.length})
@@ -219,7 +219,7 @@ export const ResumeParserModal: React.FC<ResumeParserModalProps> = ({
 
               {/* Experience */}
               {extractedData.experience && extractedData.experience.length > 0 && (
-                <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-4 space-y-3">
+                <div className="bg-black/60 border border-slate-800 rounded-xl p-4 space-y-3">
                   <div className="flex items-center justify-between border-b border-slate-800/80 pb-2">
                     <div className="flex items-center gap-2 text-xs font-bold text-cyan-400">
                       <Briefcase className="w-4 h-4" /> Work Experience Added ({extractedData.experience.length})
@@ -248,7 +248,7 @@ export const ResumeParserModal: React.FC<ResumeParserModalProps> = ({
               {/* Certifications & Achievements */}
               {((extractedData.certifications && extractedData.certifications.length > 0) ||
                 (extractedData.achievements && extractedData.achievements.length > 0)) && (
-                <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-4 space-y-3">
+                <div className="bg-black/60 border border-slate-800 rounded-xl p-4 space-y-3">
                   <div className="flex items-center justify-between border-b border-slate-800/80 pb-2">
                     <div className="flex items-center gap-2 text-xs font-bold text-cyan-400">
                       <ShieldCheck className="w-4 h-4" /> Certifications & Achievements
@@ -276,7 +276,7 @@ export const ResumeParserModal: React.FC<ResumeParserModalProps> = ({
                 (extractedData.coursework && extractedData.coursework.length > 0) ||
                 (extractedData.publications && extractedData.publications.length > 0) ||
                 (extractedData.awards && extractedData.awards.length > 0)) && (
-                <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-4 space-y-3">
+                <div className="bg-black/60 border border-slate-800 rounded-xl p-4 space-y-3">
                   <div className="flex items-center justify-between border-b border-slate-800/80 pb-2">
                     <div className="flex items-center gap-2 text-xs font-bold text-cyan-400">
                       Additional Resume Sections

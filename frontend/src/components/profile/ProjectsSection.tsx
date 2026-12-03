@@ -142,7 +142,7 @@ export const ProjectsSection: React.FC = () => {
 
       {/* Projects List */}
       {profile.projects.length === 0 ? (
-        <div className="text-center py-10 bg-slate-950/40 rounded-2xl border border-dashed border-slate-800 space-y-3">
+        <div className="text-center py-10 bg-black/40 rounded-2xl border border-dashed border-slate-800 space-y-3">
           <div className="w-12 h-12 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center mx-auto">
             <Rocket className="w-6 h-6" />
           </div>
@@ -164,7 +164,7 @@ export const ProjectsSection: React.FC = () => {
           {profile.projects.map((project) => (
             <div
               key={project.id}
-              className="bg-slate-950/80 border border-slate-800 hover:border-slate-700 rounded-xl overflow-hidden flex flex-col justify-between transition-all group"
+              className="bg-black/80 border border-slate-800 hover:border-slate-700 rounded-xl overflow-hidden flex flex-col justify-between transition-all group"
             >
               {project.thumbnailUrl && (
                 <div className="h-40 w-full bg-slate-900 overflow-hidden relative">
@@ -272,7 +272,7 @@ export const ProjectsSection: React.FC = () => {
                     value={formData.projectName}
                     onChange={(e) => setFormData({ ...formData, projectName: e.target.value })}
                     placeholder="e.g. SkillBridge AI Portal"
-                    className={`w-full bg-slate-950 border ${
+                    className={`w-full bg-black border ${
                       errors.projectName ? 'border-rose-500' : 'border-slate-800'
                     } rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-blue-500`}
                   />
@@ -286,7 +286,7 @@ export const ProjectsSection: React.FC = () => {
                     value={formData.role}
                     onChange={(e) => setFormData({ ...formData, role: e.target.value })}
                     placeholder="e.g. Lead Developer"
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-blue-500"
+                    className="w-full bg-black border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-blue-500"
                   />
                 </div>
 
@@ -297,7 +297,7 @@ export const ProjectsSection: React.FC = () => {
                     value={formData.thumbnailUrl || ''}
                     onChange={(e) => setFormData({ ...formData, thumbnailUrl: e.target.value })}
                     placeholder="https://..."
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-blue-500"
+                    className="w-full bg-black border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-blue-500"
                   />
                 </div>
 
@@ -308,7 +308,7 @@ export const ProjectsSection: React.FC = () => {
                     value={techInput}
                     onChange={(e) => setTechInput(e.target.value)}
                     placeholder="e.g. React, TypeScript, Node.js, Tailwind CSS"
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-blue-500"
+                    className="w-full bg-black border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-blue-500"
                   />
                 </div>
 
@@ -319,7 +319,7 @@ export const ProjectsSection: React.FC = () => {
                     value={formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                     placeholder="Briefly describe what this project does and key features implemented..."
-                    className={`w-full bg-slate-950 border ${
+                    className={`w-full bg-black border ${
                       errors.description ? 'border-rose-500' : 'border-slate-800'
                     } rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-blue-500`}
                   />
@@ -333,7 +333,7 @@ export const ProjectsSection: React.FC = () => {
                     value={formData.githubUrl || ''}
                     onChange={(e) => setFormData({ ...formData, githubUrl: e.target.value })}
                     placeholder="https://github.com/username/project"
-                    className={`w-full bg-slate-950 border ${
+                    className={`w-full bg-black border ${
                       errors.githubUrl ? 'border-rose-500' : 'border-slate-800'
                     } rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-blue-500`}
                   />
@@ -347,7 +347,7 @@ export const ProjectsSection: React.FC = () => {
                     value={formData.liveDemoUrl || ''}
                     onChange={(e) => setFormData({ ...formData, liveDemoUrl: e.target.value })}
                     placeholder="https://project.vercel.app"
-                    className={`w-full bg-slate-950 border ${
+                    className={`w-full bg-black border ${
                       errors.liveDemoUrl ? 'border-rose-500' : 'border-slate-800'
                     } rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-blue-500`}
                   />

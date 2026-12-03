@@ -2,7 +2,7 @@ import React from 'react';
 
 export const ValueLine: React.FC = () => {
   return (
-    <div className="border-y border-slate-800/80 bg-slate-950/60 py-6">
+    <div className="border-y border-slate-800/80 bg-black/60 py-6">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           

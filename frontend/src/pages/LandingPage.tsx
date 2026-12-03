@@ -12,7 +12,7 @@ import { Footer } from '../components/layout/Footer';
 
 export const LandingPage: React.FC = () => {
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-indigo-600 selection:text-white">
+    <div className="min-h-screen bg-black text-slate-100 selection:bg-indigo-600 selection:text-white">
       <Navbar />
       <main>
         <HeroSection />
@@ -28,3 +28,5 @@ export const LandingPage: React.FC = () => {
     </div>
   );
 };
+
+export default LandingPage;

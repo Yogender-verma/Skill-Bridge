@@ -4,12 +4,7 @@ import { ArrowRight, Compass } from 'lucide-react';
 
 export const FinalCtaSection: React.FC = () => {
   return (
-    <section className="py-20 md:py-28 bg-slate-950 relative overflow-hidden">
-      
-      {/* Background Glow */}
-      <div className="absolute inset-0 bg-gradient-to-b from-indigo-950/20 via-slate-950 to-slate-950 pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-indigo-600/15 blur-[140px] rounded-full pointer-events-none" />
-
+    <section className="py-20 md:py-28 bg-black relative overflow-hidden">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         <div className="glass-panel p-10 sm:p-16 rounded-3xl text-center space-y-8 border border-slate-800 shadow-2xl relative overflow-hidden">

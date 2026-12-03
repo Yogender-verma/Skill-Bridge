@@ -207,7 +207,7 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({ onNavigateSection 
 
       {!resume ? (
         /* Empty State */
-        <div className="text-center py-10 bg-slate-950/40 rounded-2xl border border-dashed border-slate-800 space-y-3">
+        <div className="text-center py-10 bg-black/40 rounded-2xl border border-dashed border-slate-800 space-y-3">
           <div className="w-12 h-12 rounded-full bg-rose-500/10 text-rose-400 flex items-center justify-center mx-auto">
             <FileText className="w-6 h-6" />
           </div>
@@ -227,7 +227,7 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({ onNavigateSection 
         </div>
       ) : (
         /* Active Resume Card */
-        <div className="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 md:p-6 space-y-5">
+        <div className="bg-black/80 border border-slate-800 rounded-2xl p-5 md:p-6 space-y-5">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 shrink-0">
@@ -300,7 +300,7 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({ onNavigateSection 
               </button>
             </div>
 
-            <div className="bg-slate-950 border border-slate-800 rounded-xl p-6 space-y-4 font-mono text-xs text-slate-300">
+            <div className="bg-black border border-slate-800 rounded-xl p-6 space-y-4 font-mono text-xs text-slate-300">
               <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
                 <span className="text-slate-400">File Type:</span>
                 <span className="text-white font-bold">{resume.fileType}</span>

@@ -7,7 +7,7 @@ export const CompanyLayout: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-black text-slate-100 flex flex-col lg:flex-row">
       {/* Company Portal Sidebar */}
       <CompanySidebar mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useStudentProfile } from '../context/StudentProfileContext';
 import type { SupportedLanguage, CodingQuestion, ExecutionResponse, CodingAssessmentResult, SavedCodeSnippet } from '../types/assessment';
 import { LANGUAGE_CONFIGS, executeCode, runAssessmentEvaluation } from '../services/compilerService';
@@ -22,6 +22,7 @@ export const StudentCompilerPage: React.FC = () => {
   const [code, setCode] = useState<string>(() => {
     return currentQuestion.defaultCode[selectedLanguage] || '// Write code here...';
   });
+  const [prevSyncKey, setPrevSyncKey] = useState<string>(`${currentQuestion.id}:${selectedLanguage}`);
 
   const [isExecuting, setIsExecuting] = useState<boolean>(false);
   const [executionResult, setExecutionResult] = useState<ExecutionResponse | null>(null);
@@ -29,8 +30,9 @@ export const StudentCompilerPage: React.FC = () => {
   const [activeOutputTab, setActiveOutputTab] = useState<'console' | 'preview'>('console');
   const [savedSuccessMsg, setSavedSuccessMsg] = useState<string | null>(null);
 
-  // When language or question changes, update code template
-  useEffect(() => {
+  const currentSyncKey = `${currentQuestion.id}:${selectedLanguage}`;
+  if (currentSyncKey !== prevSyncKey) {
+    setPrevSyncKey(currentSyncKey);
     const template = currentQuestion.defaultCode[selectedLanguage] || LANGUAGE_CONFIGS[selectedLanguage]?.description || '';
     setCode(template);
     setExecutionResult(null);
@@ -40,7 +42,7 @@ export const StudentCompilerPage: React.FC = () => {
     } else {
       setActiveOutputTab('console');
     }
-  }, [selectedLanguage, currentQuestion]);
+  }
 
   // Handle Run Code
   const handleRun = async () => {
@@ -150,7 +152,7 @@ export const StudentCompilerPage: React.FC = () => {
 
         <div className="flex items-center gap-3 text-xs">
           <span className="text-slate-400 font-semibold hidden sm:inline">Execution Mode:</span>
-          <div className="bg-slate-950 p-1 rounded-xl border border-slate-800 flex items-center gap-1">
+          <div className="bg-black p-1 rounded-xl border border-slate-800 flex items-center gap-1">
             <button
               onClick={() => setMode('practice')}
               className={`px-3 py-1.5 rounded-lg font-bold transition-all ${

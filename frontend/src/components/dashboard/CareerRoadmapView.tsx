@@ -39,23 +39,30 @@ export const CareerRoadmapView: React.FC<CareerRoadmapViewProps> = ({ onNavigate
   
   const [activeFocusedSkill, setActiveFocusedSkill] = useState<string | undefined>(initialFocusedSkill);
   const [expandedSkill, setExpandedSkill] = useState<string | undefined>(initialFocusedSkill);
+  const [prevFocusedSkill, setPrevFocusedSkill] = useState<string | undefined>(initialFocusedSkill);
 
-  useEffect(() => {
+  if (initialFocusedSkill !== prevFocusedSkill) {
+    setPrevFocusedSkill(initialFocusedSkill);
     if (initialFocusedSkill) {
       setActiveFocusedSkill(initialFocusedSkill);
       setExpandedSkill(initialFocusedSkill);
-      
+    }
+  }
+
+  useEffect(() => {
+    if (initialFocusedSkill) {
       // Auto-scroll to focused skill card
-      setTimeout(() => {
-        const element = document.getElementById(`roadmap-skill-${initialFocusedSkill.toLowerCase().replace(/[^a-z0-0]/g, '')}`);
+      const timer = setTimeout(() => {
+        const element = document.getElementById(`roadmap-skill-${initialFocusedSkill.toLowerCase().replace(/[^a-z0-9]/g, '')}`);
         if (element) {
           element.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          element.classList.add('ring-2', 'ring-cyan-400', 'ring-offset-2', 'ring-offset-slate-950');
+          element.classList.add('ring-2', 'ring-cyan-400', 'ring-offset-2', 'ring-offset-black');
           setTimeout(() => {
-            element.classList.remove('ring-2', 'ring-cyan-400', 'ring-offset-2', 'ring-offset-slate-950');
+            element.classList.remove('ring-2', 'ring-cyan-400', 'ring-offset-2', 'ring-offset-black');
           }, 3000);
         }
       }, 200);
+      return () => clearTimeout(timer);
     }
   }, [initialFocusedSkill]);
 
@@ -168,7 +175,7 @@ export const CareerRoadmapView: React.FC<CareerRoadmapViewProps> = ({ onNavigate
               <div
                 key={index}
                 id={cardId}
-                className={`bg-slate-950/80 border rounded-2xl p-5 space-y-4 transition-all ${
+                className={`bg-black/80 border rounded-2xl p-5 space-y-4 transition-all ${
                   isFocused
                     ? 'border-cyan-400 ring-2 ring-cyan-400/40 bg-cyan-950/10 shadow-xl'
                     : isCompleted
@@ -328,7 +335,7 @@ export const CareerRoadmapView: React.FC<CareerRoadmapViewProps> = ({ onNavigate
                             <div className={`p-2 rounded-lg shrink-0 transition-all ${
                               isVideo
                                 ? 'bg-red-950 border border-red-500/40 text-red-400 group-hover:text-white group-hover:bg-red-600'
-                                : 'bg-slate-950 border border-slate-800 text-slate-400 group-hover:text-cyan-400 group-hover:border-cyan-500/40'
+                                : 'bg-black border border-slate-800 text-slate-400 group-hover:text-cyan-400 group-hover:border-cyan-500/40'
                             }`}>
                               <IconComponent className="w-4 h-4" />
                             </div>

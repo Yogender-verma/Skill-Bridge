@@ -75,7 +75,7 @@ export const TalentStudentProfileModal: React.FC<TalentStudentProfileModalProps>
   const assessmentDetails = student.assessment_details || {};
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-fadeIn">
 
       <div className="relative w-full max-w-4xl bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden text-slate-200 my-8">
 
@@ -115,7 +115,7 @@ export const TalentStudentProfileModal: React.FC<TalentStudentProfileModalProps>
                       }}
                     />
                   ) : null}
-                  <div className={`w-full h-full rounded-xl bg-slate-950 flex items-center justify-center text-3xl font-black text-white uppercase ${student.avatar_url ? 'hidden' : ''}`}>
+                  <div className={`w-full h-full rounded-xl bg-black flex items-center justify-center text-3xl font-black text-white uppercase ${student.avatar_url ? 'hidden' : ''}`}>
                     {student.name.charAt(0)}
                   </div>
                 </div>
@@ -169,7 +169,7 @@ export const TalentStudentProfileModal: React.FC<TalentStudentProfileModalProps>
           </div>
 
           {/* Info Bar */}
-          <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="p-3.5 rounded-2xl bg-black/80 border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-4 flex-wrap">
               {student.target_role && (
                 <span className="flex items-center gap-1.5 text-slate-300 font-semibold">
@@ -262,7 +262,7 @@ export const TalentStudentProfileModal: React.FC<TalentStudentProfileModalProps>
         )}
 
         {/* Tab Navigation */}
-        <div className="px-6 sm:px-8 border-b border-slate-800 bg-slate-950/50">
+        <div className="px-6 sm:px-8 border-b border-slate-800 bg-black/50">
           <div className="flex space-x-6 text-xs font-semibold">
             {[
               { id: 'overview', label: 'Skills & Profile', icon: Sparkles },
@@ -298,7 +298,7 @@ export const TalentStudentProfileModal: React.FC<TalentStudentProfileModalProps>
 
               {/* About Me */}
               {student.about_me && (
-                <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800">
+                <div className="p-4 rounded-2xl bg-black border border-slate-800">
                   <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-2">
                     <User className="w-3.5 h-3.5 text-violet-400" /> About Me
                   </h3>
@@ -308,26 +308,26 @@ export const TalentStudentProfileModal: React.FC<TalentStudentProfileModalProps>
 
               {/* Summary Cards */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
+                <div className="p-4 rounded-2xl bg-black border border-slate-800 space-y-1">
                   <span className="text-[11px] font-semibold text-slate-400">Talent Score</span>
                   <div className="flex items-baseline gap-1">
                     <span className="text-2xl font-black text-violet-400">{student.overall_score}%</span>
                   </div>
                 </div>
-                <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
+                <div className="p-4 rounded-2xl bg-black border border-slate-800 space-y-1">
                   <span className="text-[11px] font-semibold text-slate-400">Industry Readiness</span>
                   <div className="flex items-baseline gap-1">
                     <span className="text-2xl font-black text-emerald-400">{student.industry_readiness || 0}%</span>
                   </div>
                 </div>
-                <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
+                <div className="p-4 rounded-2xl bg-black border border-slate-800 space-y-1">
                   <span className="text-[11px] font-semibold text-slate-400">Assessment Score</span>
                   <div className="flex items-baseline gap-1">
                     <span className="text-2xl font-black text-sky-400">{assessmentDetails.testScore || 'N/A'}</span>
                     {assessmentDetails.testScore && <span className="text-[10px] text-slate-500">/ 100</span>}
                   </div>
                 </div>
-                <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
+                <div className="p-4 rounded-2xl bg-black border border-slate-800 space-y-1">
                   <span className="text-[11px] font-semibold text-slate-400">Roadmap Progress</span>
                   <div className="flex items-baseline gap-1">
                     <span className="text-2xl font-black text-indigo-400">{student.roadmap_progress || 0}%</span>
@@ -345,7 +345,7 @@ export const TalentStudentProfileModal: React.FC<TalentStudentProfileModalProps>
                   {student.technical_skills.map((skill, index) => {
                     const prof = skill.score || proficiencyMap[String(skill.proficiency || '').toLowerCase()] || 60;
                     return (
-                      <div key={index} className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                      <div key={index} className="p-3.5 rounded-xl bg-black border border-slate-800 space-y-2">
                         <div className="flex items-center justify-between text-xs">
                           <div className="flex items-center gap-2">
                             <span className="w-2 h-2 rounded-full bg-violet-400 shadow-sm shadow-violet-400" />
@@ -376,7 +376,7 @@ export const TalentStudentProfileModal: React.FC<TalentStudentProfileModalProps>
                   <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Soft Skills</h3>
                   <div className="flex flex-wrap gap-2">
                     {student.soft_skills.map((skill, i) => (
-                      <span key={i} className="px-3 py-1 rounded-full bg-slate-950 text-slate-300 border border-slate-800 text-[11px] font-semibold">
+                      <span key={i} className="px-3 py-1 rounded-full bg-black text-slate-300 border border-slate-800 text-[11px] font-semibold">
                         {typeof skill === 'string' ? skill : skill.name}
                       </span>
                     ))}
@@ -391,7 +391,7 @@ export const TalentStudentProfileModal: React.FC<TalentStudentProfileModalProps>
                     <Briefcase className="w-4 h-4 text-violet-400" /> Experience
                   </h3>
                   {experiences.map((exp, i) => (
-                    <div key={i} className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+                    <div key={i} className="p-4 rounded-xl bg-black border border-slate-800 space-y-1">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-white text-sm">{exp.role}</span>
                         {exp.duration && <span className="text-[11px] text-slate-400">{exp.duration}</span>}
@@ -412,7 +412,7 @@ export const TalentStudentProfileModal: React.FC<TalentStudentProfileModalProps>
                         <Award className="w-3.5 h-3.5 text-amber-400" /> Certifications
                       </h3>
                       {certifications.map((cert, i) => (
-                        <div key={i} className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-2 text-xs">
+                        <div key={i} className="p-3 rounded-xl bg-black border border-slate-800 flex items-center gap-2 text-xs">
                           <Award className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                           <span className="font-semibold text-white">{typeof cert === 'string' ? cert : cert.name}</span>
                         </div>
@@ -425,7 +425,7 @@ export const TalentStudentProfileModal: React.FC<TalentStudentProfileModalProps>
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Achievements
                       </h3>
                       {achievements.map((ach, i) => (
-                        <div key={i} className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-2 text-xs">
+                        <div key={i} className="p-3 rounded-xl bg-black border border-slate-800 flex items-center gap-2 text-xs">
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                           <span className="font-semibold text-white">{typeof ach === 'string' ? ach : ach.title}</span>
                         </div>
@@ -451,7 +451,7 @@ export const TalentStudentProfileModal: React.FC<TalentStudentProfileModalProps>
                 </div>
               ) : (
                 projects.map((proj, idx) => (
-                  <div key={idx} className="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-3 hover:border-slate-700 transition-all">
+                  <div key={idx} className="p-5 rounded-2xl bg-black border border-slate-800 space-y-3 hover:border-slate-700 transition-all">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div>
                         <h4 className="text-base font-bold text-white">{proj.projectName}</h4>
@@ -528,7 +528,7 @@ export const TalentStudentProfileModal: React.FC<TalentStudentProfileModalProps>
                       <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider">Evaluated Competencies</h4>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {assessmentDetails.solvedTopics.map((topic, i) => (
-                          <div key={i} className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between text-xs">
+                          <div key={i} className="p-3 rounded-xl bg-black border border-slate-800 flex items-center justify-between text-xs">
                             <span className="font-semibold text-white">{topic}</span>
                             <span className="text-emerald-400 text-[11px] font-bold flex items-center gap-1">
                               <CheckCircle2 className="w-3.5 h-3.5" /> Passed
@@ -563,7 +563,7 @@ export const TalentStudentProfileModal: React.FC<TalentStudentProfileModalProps>
               </p>
               <div className="space-y-3">
                 {Object.entries(student.factors || {}).map(([key, factor]) => (
-                  <div key={key} className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                  <div key={key} className="p-4 rounded-xl bg-black border border-slate-800 space-y-2">
                     <div className="flex items-center justify-between text-xs">
                       <div className="flex items-center gap-2">
                         <span className="font-bold text-white">{getFactorLabel(key)}</span>
@@ -595,7 +595,7 @@ export const TalentStudentProfileModal: React.FC<TalentStudentProfileModalProps>
         </div>
 
         {/* Footer */}
-        <div className="px-6 sm:px-8 py-4 bg-slate-950 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4">
+        <div className="px-6 sm:px-8 py-4 bg-black border-t border-slate-800 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-xs text-slate-400">
             <Sparkles className="w-4 h-4 text-violet-400" />
             <span>SkillBridge Talent Discovery — <strong>This student has not applied</strong></span>

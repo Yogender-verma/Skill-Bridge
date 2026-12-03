@@ -12,7 +12,7 @@ export const CompanyHeader: React.FC<CompanyHeaderProps> = ({ onMenuClick }) => 
   const navigate = useNavigate();
 
   return (
-    <header className="sticky top-0 z-40 bg-slate-950/80 backdrop-blur-xl border-b border-slate-800/80 px-4 sm:px-6 py-3.5 flex items-center justify-between">
+    <header className="sticky top-0 z-40 bg-black/80 backdrop-blur-xl border-b border-slate-800/80 px-4 sm:px-6 py-3.5 flex items-center justify-between">
       
       {/* Left Menu Toggle & Search */}
       <div className="flex items-center gap-3">

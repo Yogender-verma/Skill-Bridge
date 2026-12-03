@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { 
   Users, 
   Calendar, 
@@ -245,13 +245,13 @@ export const ApplicantsPage: React.FC = () => {
   
   const [applicants, setApplicants] = useState<CompanyApplicant[]>(companyApplicantsData);
   const [selectedApplicantModal, setSelectedApplicantModal] = useState<CompanyApplicant | null>(null);
+  const [prevOppParam, setPrevOppParam] = useState<string | null>(initialOppFilter);
 
-  useEffect(() => {
-    const oppParam = (location.state as any)?.selectedOpportunity || searchParams.get('opportunity');
-    if (oppParam) {
-      setSelectedOpportunity(oppParam);
-    }
-  }, [location]);
+  const oppParam = (location.state as any)?.selectedOpportunity || searchParams.get('opportunity');
+  if (oppParam && oppParam !== prevOppParam) {
+    setPrevOppParam(oppParam);
+    setSelectedOpportunity(oppParam);
+  }
 
   const handleStatusChange = (applicantId: string, newStatus: CompanyApplicant['status']) => {
     setApplicants(prev => prev.map(a => a.id === applicantId ? { ...a, status: newStatus } : a));
@@ -341,7 +341,7 @@ export const ApplicantsPage: React.FC = () => {
           <select
             value={selectedOpportunity}
             onChange={(e) => setSelectedOpportunity(e.target.value)}
-            className="bg-slate-950 text-white font-semibold py-1.5 px-3 rounded-lg border border-slate-800 focus:outline-none focus:border-sky-500"
+            className="bg-black text-white font-semibold py-1.5 px-3 rounded-lg border border-slate-800 focus:outline-none focus:border-sky-500"
           >
             <option value="all">All Opportunities</option>
             <option value="Frontend Developer Intern">Frontend Developer Intern</option>
@@ -405,7 +405,7 @@ export const ApplicantsPage: React.FC = () => {
       <div className="bg-slate-900/90 rounded-2xl border border-slate-800 overflow-hidden shadow-2xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-slate-300">
-            <thead className="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
+            <thead className="bg-black text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
               <tr>
                 <th className="py-3.5 px-4">Applicant Name</th>
                 <th className="py-3.5 px-4">Applied Opportunity</th>
@@ -553,11 +553,7 @@ export const TopTalentInternshipsPage: React.FC = () => {
   const [roleFilter, setRoleFilter] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
 
-  useEffect(() => {
-    loadTalent();
-  }, [roleFilter]);
-
-  const loadTalent = async () => {
+  const loadTalent = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -570,7 +566,28 @@ export const TopTalentInternshipsPage: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [roleFilter]);
+
+  useEffect(() => {
+    let active = true;
+    const fetchInitial = async () => {
+      try {
+        const result = await fetchTopTalent('internship', roleFilter || undefined);
+        if (!active) return;
+        setTalent(result.talent || []);
+        setFactorLabels(result.factor_labels || {});
+        setError(null);
+      } catch (err: any) {
+        if (!active) return;
+        setError(err.message || 'Failed to load talent data');
+        setTalent([]);
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+    void fetchInitial();
+    return () => { active = false; };
+  }, [roleFilter]);
 
   const filteredTalent = talent.filter(t => {
     if (!searchQuery.trim()) return true;
@@ -651,7 +668,7 @@ export const TopTalentInternshipsPage: React.FC = () => {
         <div className="bg-slate-900/90 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs text-slate-300">
-              <thead className="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
+              <thead className="bg-black text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
                 <tr>
                   <th className="py-3.5 px-4">Student</th>
                   <th className="py-3.5 px-4">Target Role</th>
@@ -743,11 +760,7 @@ export const TopTalentJobsPage: React.FC = () => {
   const [roleFilter, setRoleFilter] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
 
-  useEffect(() => {
-    loadTalent();
-  }, [roleFilter]);
-
-  const loadTalent = async () => {
+  const loadTalent = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -760,7 +773,28 @@ export const TopTalentJobsPage: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [roleFilter]);
+
+  useEffect(() => {
+    let active = true;
+    const fetchInitial = async () => {
+      try {
+        const result = await fetchTopTalent('job', roleFilter || undefined);
+        if (!active) return;
+        setTalent(result.talent || []);
+        setFactorLabels(result.factor_labels || {});
+        setError(null);
+      } catch (err: any) {
+        if (!active) return;
+        setError(err.message || 'Failed to load talent data');
+        setTalent([]);
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+    void fetchInitial();
+    return () => { active = false; };
+  }, [roleFilter]);
 
   const filteredTalent = talent.filter(t => {
     if (!searchQuery.trim()) return true;
@@ -837,7 +871,7 @@ export const TopTalentJobsPage: React.FC = () => {
         <div className="bg-slate-900/90 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs text-slate-300">
-              <thead className="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
+              <thead className="bg-black text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
                 <tr>
                   <th className="py-3.5 px-4">Student</th>
                   <th className="py-3.5 px-4">Target Role</th>
@@ -931,11 +965,7 @@ export const InterviewsPage: React.FC = () => {
   const [selectedStudentForProfile, setSelectedStudentForProfile] = useState<TalentProfile | null>(null);
   const [feedbackModalOpen, setFeedbackModalOpen] = useState(false);
 
-  useEffect(() => {
-    loadBatches();
-  }, []);
-
-  const loadBatches = async () => {
+  const loadBatches = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -951,7 +981,31 @@ export const InterviewsPage: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    const fetchInitial = async () => {
+      try {
+        const res = await fetchInterviewBatches('company_acme_corp');
+        if (!active) return;
+        const fetchedBatches = res.batches || [];
+        setBatches(fetchedBatches);
+        if (fetchedBatches.length > 0) {
+          setSelectedBatchName(fetchedBatches[0].batch_name);
+        }
+        setError(null);
+      } catch (err: any) {
+        if (!active) return;
+        setError(err.message || 'Failed to load interview batches from PostgreSQL');
+        setBatches([]);
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+    void fetchInitial();
+    return () => { active = false; };
+  }, []);
 
   const handleFeedbackSaved = (updatedItem: InterviewItem) => {
     setBatches(prevBatches =>
@@ -1248,7 +1302,7 @@ export const InterviewsPage: React.FC = () => {
 
                             {/* Recruiter Feedback Preview */}
                             {item.feedback && (
-                              <div className="mt-2 p-3 rounded-xl bg-slate-950/80 border border-slate-800/80 text-xs text-slate-300 space-y-1">
+                              <div className="mt-2 p-3 rounded-xl bg-black/80 border border-slate-800/80 text-xs text-slate-300 space-y-1">
                                 <div className="flex items-center justify-between text-[11px] font-bold text-slate-400">
                                   <span className="flex items-center gap-1 text-emerald-400">
                                     <Star className="w-3 h-3 fill-emerald-400 text-emerald-400" />

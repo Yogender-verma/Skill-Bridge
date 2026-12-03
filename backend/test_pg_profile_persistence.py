@@ -66,25 +66,7 @@ def run_tests():
     print("  [OK] Company Profile round-trip verified identically.\n")
 
     # ---------------------------------------------------------
-    # 3. COLLEGE PROFILE TESTS
-    # ---------------------------------------------------------
-    print("[4/8] Testing College Profile (PUT -> GET Round-trip)...")
-    college_payload = {
-        "institutionName": "National Engineering College",
-        "officialEmail": "principal@nec.edu.in",
-        "naacGrade": "A++",
-        "institutionType": "Autonomous Institute"
-    }
-    coll_put = client.put(f"/api/v1/college-profiles/{test_uid_1}", json={"profile": college_payload}, headers=headers_user_1)
-    assert coll_put.status_code == 200, f"College PUT failed: {coll_put.text}"
-
-    coll_get = client.get(f"/api/v1/college-profiles/{test_uid_1}", headers=headers_user_1)
-    assert coll_get.status_code == 200
-    assert coll_get.json()["profile"]["institutionName"] == "National Engineering College"
-    print("  [OK] College Profile round-trip verified identically.\n")
-
-    # ---------------------------------------------------------
-    # 4. CROSS-UID SECURITY ISOLATION TESTS
+    # 3. CROSS-UID SECURITY ISOLATION TESTS
     # ---------------------------------------------------------
     print("[5/8] Testing Security Isolation: Cross-UID Student Read Attempt...")
     cross_student_get = client.get(f"/api/v1/profiles/{test_uid_1}", headers=headers_user_2)
@@ -96,31 +78,22 @@ def run_tests():
     assert cross_comp_get.status_code == 403
     cross_comp_put = client.put(f"/api/v1/company-profiles/{test_uid_1}", json={"profile": {"companyName": "Hacked Name"}}, headers=headers_user_2)
     assert cross_comp_put.status_code == 403
-    print(f"  [OK] Company endpoints rejected cross-account access with 403 Forbidden.")
-
-    print("[7/8] Testing Security Isolation: Cross-UID College Read & Write Attempt...")
-    cross_coll_get = client.get(f"/api/v1/college-profiles/{test_uid_1}", headers=headers_user_2)
-    assert cross_coll_get.status_code == 403
-    cross_coll_put = client.put(f"/api/v1/college-profiles/{test_uid_1}", json={"profile": {"institutionName": "Hacked Univ"}}, headers=headers_user_2)
-    assert cross_coll_put.status_code == 403
-    print(f"  [OK] College endpoints rejected cross-account access with 403 Forbidden.\n")
+    print(f"  [OK] Company endpoints rejected cross-account access with 403 Forbidden.\n")
 
     # ---------------------------------------------------------
-    # 5. UNAUTHENTICATED REQUEST TEST
+    # 4. UNAUTHENTICATED REQUEST TEST
     # ---------------------------------------------------------
-    print("[8/8] Testing Unauthenticated Requests (No Auth Header)...")
+    print("[6/6] Testing Unauthenticated Requests (No Auth Header)...")
     assert client.get(f"/api/v1/profiles/{test_uid_1}").status_code == 401
     assert client.get(f"/api/v1/company-profiles/{test_uid_1}").status_code == 401
-    assert client.get(f"/api/v1/college-profiles/{test_uid_1}").status_code == 401
     print("  [OK] All unauthenticated requests rejected with 401 Unauthorized.\n")
 
     # Cleanup test data
     client.delete(f"/api/v1/profiles/{test_uid_1}", headers=headers_user_1)
     client.delete(f"/api/v1/company-profiles/{test_uid_1}", headers=headers_user_1)
-    client.delete(f"/api/v1/college-profiles/{test_uid_1}", headers=headers_user_1)
 
     print("====================================================================")
-    print("  ALL STUDENT, COMPANY, AND COLLEGE PERSISTENCE & SECURITY TESTS PASSED!")
+    print("  ALL STUDENT AND COMPANY PERSISTENCE & SECURITY TESTS PASSED!")
     print("====================================================================\n")
 
 if __name__ == "__main__":

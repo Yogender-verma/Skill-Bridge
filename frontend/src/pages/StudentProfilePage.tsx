@@ -46,7 +46,7 @@ export const StudentProfilePage: React.FC = () => {
       <ProfileHeaderCard />
 
       {/* Quick Sub-Navigation Tabs Bar */}
-      <div className="sticky top-16 z-20 bg-slate-950/90 backdrop-blur-md py-3 border-y border-slate-800/80 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 overflow-x-auto no-scrollbar">
+      <div className="sticky top-16 z-20 bg-black/90 backdrop-blur-md py-3 border-y border-slate-800/80 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 overflow-x-auto no-scrollbar">
         <div className="flex items-center gap-2 min-w-max">
           {navTabs.map((tab) => {
             const Icon = tab.icon;

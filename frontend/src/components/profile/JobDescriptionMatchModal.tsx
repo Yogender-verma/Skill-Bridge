@@ -105,7 +105,7 @@ export const JobDescriptionMatchModal: React.FC<JobDescriptionMatchModalProps> =
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
       <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden my-6 animate-in fade-in duration-200">
         
         {/* Modal Header */}
@@ -144,7 +144,7 @@ export const JobDescriptionMatchModal: React.FC<JobDescriptionMatchModalProps> =
               value={jobDescription}
               onChange={(e) => setJobDescription(e.target.value)}
               placeholder="Paste job requirements, desired technical skills, or role description here..."
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-colors resize-none leading-relaxed"
+              className="w-full bg-black border border-slate-800 rounded-xl p-3.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-colors resize-none leading-relaxed"
             />
             <div className="flex justify-end">
               <button
@@ -172,7 +172,7 @@ export const JobDescriptionMatchModal: React.FC<JobDescriptionMatchModalProps> =
             <div className="space-y-6 pt-4 border-t border-slate-800 animate-in fade-in duration-300">
               
               {/* Score Banner */}
-              <div className="p-5 rounded-2xl bg-slate-950 border border-sky-500/30 flex items-center justify-between gap-4">
+              <div className="p-5 rounded-2xl bg-black border border-sky-500/30 flex items-center justify-between gap-4">
                 <div className="space-y-1">
                   <span className="text-xs font-bold text-sky-400 uppercase tracking-wider flex items-center gap-1.5">
                     <BarChart3 className="w-4 h-4" /> SkillBridge Resume/Job Match Score
@@ -190,7 +190,7 @@ export const JobDescriptionMatchModal: React.FC<JobDescriptionMatchModalProps> =
               </div>
 
               {/* Matched Skills List */}
-              <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-4 space-y-3">
+              <div className="bg-black/60 border border-slate-800 rounded-xl p-4 space-y-3">
                 <h4 className="text-xs font-bold text-emerald-400 flex items-center gap-1.5 border-b border-slate-800 pb-2">
                   <CheckCircle2 className="w-4 h-4" /> Matched Skills ({analysisResult.matchedSkills.length})
                 </h4>
@@ -211,7 +211,7 @@ export const JobDescriptionMatchModal: React.FC<JobDescriptionMatchModalProps> =
               </div>
 
               {/* Missing Skills List & Action Link */}
-              <div className="bg-slate-950/60 border border-amber-500/20 rounded-xl p-4 space-y-3 bg-amber-950/10">
+              <div className="bg-black/60 border border-amber-500/20 rounded-xl p-4 space-y-3 bg-amber-950/10">
                 <div className="flex items-center justify-between border-b border-amber-500/20 pb-2">
                   <h4 className="text-xs font-bold text-amber-400 flex items-center gap-1.5">
                     <AlertTriangle className="w-4 h-4" /> Missing Skills Identified ({analysisResult.missingSkills.length})

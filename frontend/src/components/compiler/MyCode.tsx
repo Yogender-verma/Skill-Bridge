@@ -51,7 +51,7 @@ export const MyCode: React.FC<MyCodeProps> = ({ snippets, onOpenSnippet, onDelet
           return (
             <div
               key={snippet.id}
-              className="bg-slate-950/80 border border-slate-800 hover:border-indigo-500/40 rounded-xl p-4 space-y-3 transition-all flex flex-col justify-between"
+              className="bg-black/80 border border-slate-800 hover:border-indigo-500/40 rounded-xl p-4 space-y-3 transition-all flex flex-col justify-between"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">

@@ -39,7 +39,7 @@ export const TestResults: React.FC<TestResultsProps> = ({ assessmentResult, onCl
           </p>
         </div>
 
-        <div className="flex items-center gap-4 bg-slate-950/90 border border-slate-800 rounded-2xl p-3.5 px-5">
+        <div className="flex items-center gap-4 bg-black/90 border border-slate-800 rounded-2xl p-3.5 px-5">
           <div className="text-center">
             <span className="block text-[10px] text-slate-400 uppercase font-bold">Assessment Score</span>
             <span className={`text-3xl font-black font-mono ${
@@ -106,11 +106,11 @@ export const TestResults: React.FC<TestResultsProps> = ({ assessmentResult, onCl
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-[11px] text-slate-300">
                     <div>
                       <span className="text-slate-400 text-[10px] block">Input:</span>
-                      <code className="bg-slate-950 px-2 py-1 rounded block truncate">{t.input}</code>
+                      <code className="bg-black px-2 py-1 rounded block truncate">{t.input}</code>
                     </div>
                     <div>
                       <span className="text-slate-400 text-[10px] block">Output:</span>
-                      <code className="bg-slate-950 px-2 py-1 rounded block truncate">{t.output || 'N/A'}</code>
+                      <code className="bg-black px-2 py-1 rounded block truncate">{t.output || 'N/A'}</code>
                     </div>
                   </div>
                 ) : (

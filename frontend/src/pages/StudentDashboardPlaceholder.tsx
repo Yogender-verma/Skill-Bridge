@@ -7,10 +7,10 @@ export const StudentDashboardPlaceholder: React.FC = () => {
   const { user, logout, isDemoMode } = useAuth();
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-indigo-600 flex flex-col">
+    <div className="min-h-screen bg-black text-slate-100 selection:bg-indigo-600 flex flex-col">
       
       {/* Dashboard Sticky Header */}
-      <header className="bg-slate-950/90 border-b border-slate-800/80 sticky top-0 z-40 backdrop-blur-md px-6 py-4">
+      <header className="bg-black/90 border-b border-slate-800/80 sticky top-0 z-40 backdrop-blur-md px-6 py-4">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           
           <Link to="/" className="flex items-center gap-2.5">

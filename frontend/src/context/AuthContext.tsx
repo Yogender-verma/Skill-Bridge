@@ -35,7 +35,6 @@ const normalizeRole = (role?: string): UserRole => {
   if (!role) return 'student';
   const lower = role.toLowerCase();
   if (lower === 'company' || lower === 'industry') return 'company';
-  if (lower === 'college' || lower === 'academia') return 'college';
   return 'student';
 };
 
@@ -84,7 +83,7 @@ async function saveAuthoritativeRole(uid: string, data: { role: UserRole; email:
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<UserProfile | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(() => Boolean(auth));
   const [error, setError] = useState<string | null>(null);
   const isDemoMode = !isFirebaseConfigured || !auth;
 
@@ -111,7 +110,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 try {
                   const parsed = JSON.parse(cachedExtra);
                   if (parsed.role) role = normalizeRole(parsed.role);
-                } catch (e) { /* ignore */ }
+                } catch { /* ignore */ }
               }
               await saveAuthoritativeRole(fbUser.uid, {
                 role,
@@ -148,7 +147,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         unsubscribe();
       };
     } else {
-      setLoading(false);
       clearTimeout(fallbackTimer);
     }
   }, []);
@@ -434,7 +432,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (auth) {
         await signOut(auth);
       }
-    } catch (err: any) {
+    } catch {
       // ignore firebase signout errors
     } finally {
       // Clear ONLY authentication session state (do NOT clear student profile data)

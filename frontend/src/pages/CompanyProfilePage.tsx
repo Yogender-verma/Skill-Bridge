@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   Building2, 
   Mail, 
@@ -32,7 +32,7 @@ export const CompanyProfilePage: React.FC = () => {
     if (saved) {
       try {
         return JSON.parse(saved);
-      } catch (e) {
+      } catch {
         // Fallback
       }
     }
@@ -54,6 +54,11 @@ export const CompanyProfilePage: React.FC = () => {
   });
 
   // Edit Mode state
+  const profileRef = useRef<CompanyProfile>(profile);
+  useEffect(() => {
+    profileRef.current = profile;
+  }, [profile]);
+
   const [isEditing, setIsEditing] = useState<boolean>(false);
   const [formData, setFormData] = useState<CompanyProfile>(profile);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -95,9 +100,9 @@ export const CompanyProfilePage: React.FC = () => {
           console.log('[CompanyProfilePage] No PostgreSQL record found for UID:', userId, '— seeding DB with initial profile');
           const storageKey = `${COMPANY_PROFILE_STORAGE_KEY_PREFIX}${userId}`;
           const saved = localStorage.getItem(storageKey);
-          let currentProf = profile;
+          let currentProf = profileRef.current;
           if (saved) {
-            try { currentProf = JSON.parse(saved); } catch (e) { /* ignore */ }
+            try { currentProf = JSON.parse(saved); } catch { /* ignore */ }
           }
           saveCompanyProfileToBackend(userId, currentProf).catch((err) => {
             console.warn('[CompanyProfilePage] Initial DB seed warning:', err);
@@ -154,7 +159,7 @@ export const CompanyProfilePage: React.FC = () => {
           ? formData.website 
           : `https://${formData.website}`;
         new URL(formatted);
-      } catch (e) {
+      } catch {
         newErrors.website = 'Please enter a valid URL (e.g. https://www.company.com).';
       }
     }
@@ -166,7 +171,7 @@ export const CompanyProfilePage: React.FC = () => {
           ? formData.linkedin 
           : `https://${formData.linkedin}`;
         new URL(formatted);
-      } catch (e) {
+      } catch {
         newErrors.linkedin = 'Please enter a valid LinkedIn URL (e.g. https://linkedin.com/company/name).';
       }
     }
@@ -299,23 +304,23 @@ export const CompanyProfilePage: React.FC = () => {
           <div className="relative">
             {isEditing ? (
               formData.logo ? (
-                <div className="w-28 h-28 rounded-2xl bg-slate-950 border border-slate-800 p-2 flex items-center justify-center overflow-hidden shadow-xl">
+                <div className="w-28 h-28 rounded-2xl bg-black border border-slate-800 p-2 flex items-center justify-center overflow-hidden shadow-xl">
                   <img src={formData.logo} alt="Company Logo Preview" className="max-w-full max-h-full object-contain" />
                 </div>
               ) : (
-                <div className="w-28 h-28 rounded-2xl bg-slate-950 border border-dashed border-slate-700 flex flex-col items-center justify-center text-slate-500 space-y-1">
+                <div className="w-28 h-28 rounded-2xl bg-black border border-dashed border-slate-700 flex flex-col items-center justify-center text-slate-500 space-y-1">
                   <Building2 className="w-8 h-8 text-slate-600" />
                   <span className="text-[10px] font-semibold">No Logo</span>
                 </div>
               )
             ) : (
               profile.logo ? (
-                <div className="w-28 h-28 rounded-2xl bg-slate-950 border border-slate-800 p-2 flex items-center justify-center overflow-hidden shadow-xl">
+                <div className="w-28 h-28 rounded-2xl bg-black border border-slate-800 p-2 flex items-center justify-center overflow-hidden shadow-xl">
                   <img src={profile.logo} alt="Company Logo" className="max-w-full max-h-full object-contain" />
                 </div>
               ) : (
                 <div className="w-28 h-28 rounded-2xl bg-gradient-to-tr from-sky-600 to-indigo-600 p-1 shadow-xl">
-                  <div className="w-full h-full rounded-xl bg-slate-950 flex items-center justify-center text-3xl font-black text-white uppercase">
+                  <div className="w-full h-full rounded-xl bg-black flex items-center justify-center text-3xl font-black text-white uppercase">
                     {profile.companyName.charAt(0)}
                   </div>
                 </div>
@@ -380,7 +385,7 @@ export const CompanyProfilePage: React.FC = () => {
                       value={formData.companyName}
                       onChange={(e) => setFormData(prev => ({ ...prev, companyName: e.target.value }))}
                       placeholder="e.g. SkillBridge Technologies Inc."
-                      className={`w-full px-4 py-2.5 bg-slate-950 border rounded-xl text-xs text-white focus:outline-none focus:border-sky-500 ${
+                      className={`w-full px-4 py-2.5 bg-black border rounded-xl text-xs text-white focus:outline-none focus:border-sky-500 ${
                         errors.companyName ? 'border-red-500' : 'border-slate-800'
                       }`}
                     />
@@ -399,7 +404,7 @@ export const CompanyProfilePage: React.FC = () => {
                       value={formData.officialEmail}
                       onChange={(e) => setFormData(prev => ({ ...prev, officialEmail: e.target.value }))}
                       placeholder="e.g. hr@company.com"
-                      className={`w-full px-4 py-2.5 bg-slate-950 border rounded-xl text-xs text-white focus:outline-none focus:border-sky-500 ${
+                      className={`w-full px-4 py-2.5 bg-black border rounded-xl text-xs text-white focus:outline-none focus:border-sky-500 ${
                         errors.officialEmail ? 'border-red-500' : 'border-slate-800'
                       }`}
                     />
@@ -421,14 +426,14 @@ export const CompanyProfilePage: React.FC = () => {
                     value={formData.phoneNumber}
                     onChange={(e) => setFormData(prev => ({ ...prev, phoneNumber: e.target.value }))}
                     placeholder="e.g. +91 9876543210"
-                    className={`w-full px-4 py-2.5 bg-slate-950 border rounded-xl text-xs text-white focus:outline-none focus:border-sky-500 ${
+                    className={`w-full px-4 py-2.5 bg-black border rounded-xl text-xs text-white focus:outline-none focus:border-sky-500 ${
                       errors.phoneNumber ? 'border-red-500' : 'border-slate-800'
                     }`}
                   />
                   {errors.phoneNumber && <p className="text-[11px] text-red-400 mt-1">{errors.phoneNumber}</p>}
                 </div>
               ) : (
-                <div className="px-4 py-2.5 bg-slate-950/60 border border-slate-800/80 rounded-xl text-xs font-semibold text-slate-200 flex items-center gap-2">
+                <div className="px-4 py-2.5 bg-black/60 border border-slate-800/80 rounded-xl text-xs font-semibold text-slate-200 flex items-center gap-2">
                   <Phone className="w-3.5 h-3.5 text-sky-400" />
                   <span>{profile.phoneNumber || 'Not specified'}</span>
                 </div>
@@ -444,7 +449,7 @@ export const CompanyProfilePage: React.FC = () => {
                 <select
                   value={formData.companyType}
                   onChange={(e) => setFormData(prev => ({ ...prev, companyType: e.target.value as CompanyTypeOption }))}
-                  className="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-sky-500"
+                  className="w-full px-4 py-2.5 bg-black border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-sky-500"
                 >
                   <option value="Startup">Startup</option>
                   <option value="Private">Private</option>
@@ -454,7 +459,7 @@ export const CompanyProfilePage: React.FC = () => {
                   <option value="Other">Other</option>
                 </select>
               ) : (
-                <div className="px-4 py-2.5 bg-slate-950/60 border border-slate-800/80 rounded-xl text-xs font-semibold text-slate-200 flex items-center gap-2">
+                <div className="px-4 py-2.5 bg-black/60 border border-slate-800/80 rounded-xl text-xs font-semibold text-slate-200 flex items-center gap-2">
                   <Briefcase className="w-3.5 h-3.5 text-sky-400" />
                   <span>{profile.companyType}</span>
                 </div>
@@ -470,7 +475,7 @@ export const CompanyProfilePage: React.FC = () => {
                 <select
                   value={formData.companySize}
                   onChange={(e) => setFormData(prev => ({ ...prev, companySize: e.target.value as CompanySizeOption }))}
-                  className="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-sky-500"
+                  className="w-full px-4 py-2.5 bg-black border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-sky-500"
                 >
                   <option value="1-10">1–10 employees</option>
                   <option value="11-50">11–50 employees</option>
@@ -480,7 +485,7 @@ export const CompanyProfilePage: React.FC = () => {
                   <option value="1000+">1000+ employees</option>
                 </select>
               ) : (
-                <div className="px-4 py-2.5 bg-slate-950/60 border border-slate-800/80 rounded-xl text-xs font-semibold text-slate-200 flex items-center gap-2">
+                <div className="px-4 py-2.5 bg-black/60 border border-slate-800/80 rounded-xl text-xs font-semibold text-slate-200 flex items-center gap-2">
                   <Users className="w-3.5 h-3.5 text-sky-400" />
                   <span>{profile.companySize} employees</span>
                 </div>
@@ -501,14 +506,14 @@ export const CompanyProfilePage: React.FC = () => {
                     value={formData.foundedYear || ''}
                     onChange={(e) => setFormData(prev => ({ ...prev, foundedYear: e.target.value }))}
                     placeholder="e.g. 2015"
-                    className={`w-full px-4 py-2.5 bg-slate-950 border rounded-xl text-xs text-white focus:outline-none focus:border-sky-500 ${
+                    className={`w-full px-4 py-2.5 bg-black border rounded-xl text-xs text-white focus:outline-none focus:border-sky-500 ${
                       errors.foundedYear ? 'border-red-500' : 'border-slate-800'
                     }`}
                   />
                   {errors.foundedYear && <p className="text-[11px] text-red-400 mt-1">{errors.foundedYear}</p>}
                 </div>
               ) : (
-                <div className="px-4 py-2.5 bg-slate-950/60 border border-slate-800/80 rounded-xl text-xs font-semibold text-slate-200 flex items-center gap-2">
+                <div className="px-4 py-2.5 bg-black/60 border border-slate-800/80 rounded-xl text-xs font-semibold text-slate-200 flex items-center gap-2">
                   <Calendar className="w-3.5 h-3.5 text-sky-400" />
                   <span>{profile.foundedYear || 'Not specified'}</span>
                 </div>
@@ -527,14 +532,14 @@ export const CompanyProfilePage: React.FC = () => {
                     value={formData.website || ''}
                     onChange={(e) => setFormData(prev => ({ ...prev, website: e.target.value }))}
                     placeholder="https://www.company.com"
-                    className={`w-full px-4 py-2.5 bg-slate-950 border rounded-xl text-xs text-white focus:outline-none focus:border-sky-500 ${
+                    className={`w-full px-4 py-2.5 bg-black border rounded-xl text-xs text-white focus:outline-none focus:border-sky-500 ${
                       errors.website ? 'border-red-500' : 'border-slate-800'
                     }`}
                   />
                   {errors.website && <p className="text-[11px] text-red-400 mt-1">{errors.website}</p>}
                 </div>
               ) : (
-                <div className="px-4 py-2.5 bg-slate-950/60 border border-slate-800/80 rounded-xl text-xs font-semibold text-slate-200 flex items-center gap-2">
+                <div className="px-4 py-2.5 bg-black/60 border border-slate-800/80 rounded-xl text-xs font-semibold text-slate-200 flex items-center gap-2">
                   <Globe className="w-3.5 h-3.5 text-sky-400" />
                   {profile.website ? (
                     <a
@@ -565,14 +570,14 @@ export const CompanyProfilePage: React.FC = () => {
                     value={formData.linkedin || ''}
                     onChange={(e) => setFormData(prev => ({ ...prev, linkedin: e.target.value }))}
                     placeholder="https://linkedin.com/company/name"
-                    className={`w-full px-4 py-2.5 bg-slate-950 border rounded-xl text-xs text-white focus:outline-none focus:border-sky-500 ${
+                    className={`w-full px-4 py-2.5 bg-black border rounded-xl text-xs text-white focus:outline-none focus:border-sky-500 ${
                       errors.linkedin ? 'border-red-500' : 'border-slate-800'
                     }`}
                   />
                   {errors.linkedin && <p className="text-[11px] text-red-400 mt-1">{errors.linkedin}</p>}
                 </div>
               ) : (
-                <div className="px-4 py-2.5 bg-slate-950/60 border border-slate-800/80 rounded-xl text-xs font-semibold text-slate-200 flex items-center gap-2">
+                <div className="px-4 py-2.5 bg-black/60 border border-slate-800/80 rounded-xl text-xs font-semibold text-slate-200 flex items-center gap-2">
                   <Globe className="w-3.5 h-3.5 text-sky-400" />
                   {profile.linkedin ? (
                     <a
@@ -604,10 +609,10 @@ export const CompanyProfilePage: React.FC = () => {
                 value={formData.description || ''}
                 onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
                 placeholder="Describe your company..."
-                className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-2xl text-xs text-white focus:outline-none focus:border-sky-500 leading-relaxed"
+                className="w-full px-4 py-3 bg-black border border-slate-800 rounded-2xl text-xs text-white focus:outline-none focus:border-sky-500 leading-relaxed"
               />
             ) : (
-              <div className="p-4 bg-slate-950/60 border border-slate-800/80 rounded-2xl text-xs text-slate-300 leading-relaxed whitespace-pre-wrap min-h-[100px]">
+              <div className="p-4 bg-black/60 border border-slate-800/80 rounded-2xl text-xs text-slate-300 leading-relaxed whitespace-pre-wrap min-h-[100px]">
                 {profile.description || 'Describe your company...'}
               </div>
             )}
